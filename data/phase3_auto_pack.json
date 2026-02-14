@@ -1,0 +1,429 @@
+{
+  "meta": {
+    "name": "Phase 3 auto pack",
+    "generated_on": "2026-02-13",
+    "notes": "Public-source, inference-based pro baselines for Clubhouse and Bank."
+  },
+  "maps": [
+    {
+      "name": "Clubhouse",
+      "floor_images": [
+        {
+          "floor": "B",
+          "label": "Clubhouse Basement",
+          "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1vCw5eD2XzxZlv6Au1gtui/baeebaa75cd672e0af8f9f624cf61bde/r6-maps-clubhouse.jpg",
+          "source_url": "https://www.r6playbook.com/maps/clubhouse"
+        },
+        {
+          "floor": "1F",
+          "label": "Clubhouse First Floor",
+          "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1vCw5eD2XzxZlv6Au1gtui/baeebaa75cd672e0af8f9f624cf61bde/r6-maps-clubhouse.jpg",
+          "source_url": "https://www.r6playbook.com/maps/clubhouse"
+        },
+        {
+          "floor": "2F",
+          "label": "Clubhouse Second Floor",
+          "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1vCw5eD2XzxZlv6Au1gtui/baeebaa75cd672e0af8f9f624cf61bde/r6-maps-clubhouse.jpg",
+          "source_url": "https://www.r6playbook.com/maps/clubhouse"
+        }
+      ],
+      "sites": [
+        {
+          "name": "CCTV / Cash Room",
+          "floor": "2F",
+          "slug": "cctv-cash",
+          "site_image": {
+            "label": "Clubhouse CCTV/Cash Reference",
+            "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1vCw5eD2XzxZlv6Au1gtui/baeebaa75cd672e0af8f9f624cf61bde/r6-maps-clubhouse.jpg",
+            "source_url": "https://www.r6playbook.com/maps/clubhouse/sites/cctv-cash"
+          }
+        },
+        {
+          "name": "Church / Arsenal",
+          "floor": "B",
+          "slug": "church-arsenal",
+          "site_image": {
+            "label": "Clubhouse Church/Arsenal Reference",
+            "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1vCw5eD2XzxZlv6Au1gtui/baeebaa75cd672e0af8f9f624cf61bde/r6-maps-clubhouse.jpg",
+            "source_url": "https://www.r6playbook.com/maps/clubhouse/sites/church-arsenal"
+          }
+        },
+        {
+          "name": "Gym / Bedroom",
+          "floor": "2F",
+          "slug": "gym-bedroom",
+          "site_image": {
+            "label": "Clubhouse Gym/Bedroom Reference",
+            "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1vCw5eD2XzxZlv6Au1gtui/baeebaa75cd672e0af8f9f624cf61bde/r6-maps-clubhouse.jpg",
+            "source_url": "https://www.r6playbook.com/maps/clubhouse/sites/gym-bedroom"
+          }
+        },
+        {
+          "name": "Bar / Stock Room",
+          "floor": "1F",
+          "slug": "bar-stockroom",
+          "site_image": {
+            "label": "Clubhouse Bar/Stock Reference",
+            "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1vCw5eD2XzxZlv6Au1gtui/baeebaa75cd672e0af8f9f624cf61bde/r6-maps-clubhouse.jpg",
+            "source_url": "https://www.r6playbook.com/maps/clubhouse/sites/bar-stockroom"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bank",
+      "floor_images": [
+        {
+          "floor": "B",
+          "label": "Bank Basement",
+          "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6ilgtuzucX7hEu2MvjhRtp/0bb6e106d78625ea218a572fbb7a5157/r6-maps-bank.jpg",
+          "source_url": "https://www.r6playbook.com/maps/bank"
+        },
+        {
+          "floor": "1F",
+          "label": "Bank First Floor",
+          "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6ilgtuzucX7hEu2MvjhRtp/0bb6e106d78625ea218a572fbb7a5157/r6-maps-bank.jpg",
+          "source_url": "https://www.r6playbook.com/maps/bank"
+        },
+        {
+          "floor": "2F",
+          "label": "Bank Second Floor",
+          "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6ilgtuzucX7hEu2MvjhRtp/0bb6e106d78625ea218a572fbb7a5157/r6-maps-bank.jpg",
+          "source_url": "https://www.r6playbook.com/maps/bank"
+        }
+      ],
+      "sites": [
+        {
+          "name": "Lockers / CCTV",
+          "floor": "B",
+          "slug": "lockers-cctv",
+          "site_image": {
+            "label": "Bank Lockers/CCTV Reference",
+            "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6ilgtuzucX7hEu2MvjhRtp/0bb6e106d78625ea218a572fbb7a5157/r6-maps-bank.jpg",
+            "source_url": "https://www.r6playbook.com/maps/bank/sites/lockers-cctv"
+          }
+        },
+        {
+          "name": "CEO Office / Executive Lounge",
+          "floor": "2F",
+          "slug": "ceo-office",
+          "site_image": {
+            "label": "Bank CEO/Executive Reference",
+            "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6ilgtuzucX7hEu2MvjhRtp/0bb6e106d78625ea218a572fbb7a5157/r6-maps-bank.jpg",
+            "source_url": "https://www.r6playbook.com/maps/bank/sites/ceo-office"
+          }
+        },
+        {
+          "name": "Open Area / Kitchen",
+          "floor": "1F",
+          "slug": "open-area-kitchen",
+          "site_image": {
+            "label": "Bank Open/Kitchen Reference",
+            "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6ilgtuzucX7hEu2MvjhRtp/0bb6e106d78625ea218a572fbb7a5157/r6-maps-bank.jpg",
+            "source_url": "https://www.r6playbook.com/maps/bank/sites/open-area-kitchen"
+          }
+        },
+        {
+          "name": "Archives / Tellers",
+          "floor": "1F",
+          "slug": "archives-tellers",
+          "site_image": {
+            "label": "Bank Archives/Tellers Reference",
+            "image_url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6ilgtuzucX7hEu2MvjhRtp/0bb6e106d78625ea218a572fbb7a5157/r6-maps-bank.jpg",
+            "source_url": "https://www.r6playbook.com/maps/bank/sites/archives-tellers"
+          }
+        }
+      ]
+    }
+  ],
+  "strategies": [
+    {
+      "title": "Auto Clubhouse CCTV/Cash attack baseline",
+      "map": "Clubhouse",
+      "site": "CCTV / Cash Room",
+      "side": "attack",
+      "objective": "Take breach with utility sequencing and split pressure to force crossfire break.",
+      "setup": "Clear rafters and catwalk utility, lock flanks, and stage hard breach on CCTV wall.",
+      "execution": "Trigger breach pressure first and time garage/catwalk swing with breach hold.",
+      "adaptation": "If denial survives, pivot to construction-side crunch and late plant cover.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.74,
+      "operators": ["Ace", "Hibana", "Buck", "Nomad", "Ying"],
+      "tags": ["phase3", "auto-pack", "clubhouse", "cctv-cash", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "South America League 2025 Stage 2", "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse map/site reference", "url": "https://www.r6playbook.com/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Clubhouse CCTV/Cash defense baseline",
+      "map": "Clubhouse",
+      "site": "CCTV / Cash Room",
+      "side": "defense",
+      "objective": "Delay breach timing and maintain rafters/cash trade network into late round.",
+      "setup": "Stack denial utility around breach lanes and early info around garage and construction approach.",
+      "execution": "Trade from layered positions and preserve at least one late denial piece for plant stop.",
+      "adaptation": "If attackers force garage early, rotate into cash crossfires and deny post-plant angles.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.74,
+      "operators": ["Mute", "Smoke", "Wamai", "Azami", "Valkyrie"],
+      "tags": ["phase3", "auto-pack", "clubhouse", "cctv-cash", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "South America League 2025 Stage 2", "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse map/site reference", "url": "https://www.r6playbook.com/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Clubhouse Church/Arsenal attack baseline",
+      "map": "Clubhouse",
+      "site": "Church / Arsenal",
+      "side": "attack",
+      "objective": "Build top-to-bottom control and collapse onto basement through timed lane pressure.",
+      "setup": "Take map control and open vertical influence before committing to bunker/church lanes.",
+      "execution": "Sync utility burn and entry so anchors cannot isolate fights across blue/church.",
+      "adaptation": "If bunker is overstacked, widen pressure and convert through church/dirt split.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.75,
+      "operators": ["Thermite", "Ace", "Buck", "Nomad", "Ying"],
+      "tags": ["phase3", "auto-pack", "clubhouse", "church-arsenal", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "Six Invitational 2025 South America Qualifier", "url": "https://siege.gg/competitions/57-six-invitational-2025-south-america-qualifier", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse map/site reference", "url": "https://www.r6playbook.com/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Clubhouse Church/Arsenal defense baseline",
+      "map": "Clubhouse",
+      "site": "Church / Arsenal",
+      "side": "defense",
+      "objective": "Hold basement choke points and force attackers to burn time for map conversion.",
+      "setup": "Layer denial around blue/church and keep flexible support for hatch or bunker pressure.",
+      "execution": "Trade on info and delay plant timing into final execute window.",
+      "adaptation": "If vertical pressure is won early by attackers, tighten to plant lanes and preserve denial.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.75,
+      "operators": ["Smoke", "Mute", "Azami", "Wamai", "Fenrir"],
+      "tags": ["phase3", "auto-pack", "clubhouse", "church-arsenal", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "Six Invitational 2025 South America Qualifier", "url": "https://siege.gg/competitions/57-six-invitational-2025-south-america-qualifier", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse map/site reference", "url": "https://www.r6playbook.com/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Clubhouse Gym/Bedroom attack baseline",
+      "map": "Clubhouse",
+      "site": "Gym / Bedroom",
+      "side": "attack",
+      "objective": "Force master-side denial then convert with split pressure into office and site.",
+      "setup": "Establish balcony and construction pressure while clearing utility around jacuzzi and bedroom.",
+      "execution": "Coordinate breach threat with inside split to force defender crosshair displacement.",
+      "adaptation": "If site turtling is heavy, delay and re-hit with utility burst + post-plant setup.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.73,
+      "operators": ["Ace", "Hibana", "Sledge", "Nomad", "Ying"],
+      "tags": ["phase3", "auto-pack", "clubhouse", "gym-bedroom", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "South America League 2025 Stage 2", "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse site list", "url": "https://www.r6playbook.com/maps/clubhouse/sites/gym-bedroom", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Clubhouse Gym/Bedroom defense baseline",
+      "map": "Clubhouse",
+      "site": "Gym / Bedroom",
+      "side": "defense",
+      "objective": "Anchor key denial at jacuzzi/bedroom while extending pressure to burn attacker time.",
+      "setup": "Use early map friction around construction and rotate back before execute window.",
+      "execution": "Trade around master/gym core and keep utility for plant denial.",
+      "adaptation": "If hard breach opens early, fall to structured crossfires and deny post-plant holds.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.73,
+      "operators": ["Mute", "Smoke", "Wamai", "Azami", "Fenrir"],
+      "tags": ["phase3", "auto-pack", "clubhouse", "gym-bedroom", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "South America League 2025 Stage 2", "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse site list", "url": "https://www.r6playbook.com/maps/clubhouse/sites/gym-bedroom", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Clubhouse Bar/Stock attack baseline",
+      "map": "Clubhouse",
+      "site": "Bar / Stock Room",
+      "side": "attack",
+      "objective": "Disrupt roam and convert quickly before defenders reset into layered crossfires.",
+      "setup": "Secure route control and clear utility around stock pivots.",
+      "execution": "Commit a fast split collapse with dedicated flank denial and plant cover.",
+      "adaptation": "If defenders over-commit top floor, accelerate site hit to avoid mid-round stall.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.71,
+      "operators": ["Ace", "Buck", "Ying", "Nomad", "Hibana"],
+      "tags": ["phase3", "auto-pack", "clubhouse", "bar-stockroom", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "South America League 2025 Stage 2", "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse site list", "url": "https://www.r6playbook.com/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Clubhouse Bar/Stock defense baseline",
+      "map": "Clubhouse",
+      "site": "Bar / Stock Room",
+      "side": "defense",
+      "objective": "Waste entry time and force attackers into narrow execute lanes.",
+      "setup": "Use roaming to tax attacker utility and preserve anchor denial for final push.",
+      "execution": "Re-collapse onto site crossfires and deny default plant path.",
+      "adaptation": "If roam gets cut early, play compact with crossfire trades only.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.71,
+      "operators": ["Smoke", "Mute", "Azami", "Wamai", "Valkyrie"],
+      "tags": ["phase3", "auto-pack", "clubhouse", "bar-stockroom", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "South America League 2025 Stage 2", "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse site list", "url": "https://www.r6playbook.com/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Bank Lockers/CCTV attack baseline",
+      "map": "Bank",
+      "site": "Lockers / CCTV",
+      "side": "attack",
+      "objective": "Control server and breach lanes to isolate anchors and force late-site trades.",
+      "setup": "Secure top control for vertical pressure and remove denial before final commit.",
+      "execution": "Pair breach pressure with server crossfires to enable safe plant route.",
+      "adaptation": "If denial is heavy, rotate plant lane and keep post-plant map control.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.76,
+      "operators": ["Thermite", "Ace", "Buck", "Nomad", "Ying"],
+      "tags": ["phase3", "auto-pack", "bank", "lockers-cctv", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank map/site reference", "url": "https://www.r6playbook.com/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Bank Lockers/CCTV defense baseline",
+      "map": "Bank",
+      "site": "Lockers / CCTV",
+      "side": "defense",
+      "objective": "Deny server and default plant with layered info and utility economy.",
+      "setup": "Use map extension to delay entry and keep two denial tools for final 40 seconds.",
+      "execution": "Collapse to site on execute cue and swing in pairs from server/CCTV positions.",
+      "adaptation": "If top floor falls quickly, prioritize plant denial over retake routes.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.76,
+      "operators": ["Smoke", "Mute", "Azami", "Wamai", "Valkyrie"],
+      "tags": ["phase3", "auto-pack", "bank", "lockers-cctv", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank map/site reference", "url": "https://www.r6playbook.com/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Bank CEO/Executive attack baseline",
+      "map": "Bank",
+      "site": "CEO Office / Executive Lounge",
+      "side": "attack",
+      "objective": "Take top lanes and convert through coordinated office pressure.",
+      "setup": "Clear utility on key swing points and lock rappels/flanks before execute timing.",
+      "execution": "Apply two-lane pressure and plant under long-angle cover.",
+      "adaptation": "If defenders over-hold windows, re-time through interior split.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.74,
+      "operators": ["Ace", "Hibana", "Ying", "Nomad", "Sledge"],
+      "tags": ["phase3", "auto-pack", "bank", "ceo-office", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank site list", "url": "https://www.r6playbook.com/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Bank CEO/Executive defense baseline",
+      "map": "Bank",
+      "site": "CEO Office / Executive Lounge",
+      "side": "defense",
+      "objective": "Delay office conversion and trade aggressively off info windows.",
+      "setup": "Extend map control just long enough to tax attacker utility, then fold into site net.",
+      "execution": "Hold denial for final execute and contest plant with paired peeks.",
+      "adaptation": "If execute comes early, prioritize survival to trade post-plant.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.74,
+      "operators": ["Mute", "Smoke", "Wamai", "Azami", "Fenrir"],
+      "tags": ["phase3", "auto-pack", "bank", "ceo-office", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank site list", "url": "https://www.r6playbook.com/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Bank Open/Kitchen attack baseline",
+      "map": "Bank",
+      "site": "Open Area / Kitchen",
+      "side": "attack",
+      "objective": "Use vertical and route pressure to dislodge anchor structure before plant.",
+      "setup": "Take upper floor quickly and open pressure lines into site fallback positions.",
+      "execution": "Collapse with two-direction timing and secure post-plant long angles.",
+      "adaptation": "If defenders stack site, convert with fast utility dump and late collapse.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.72,
+      "operators": ["Buck", "Sledge", "Ace", "Nomad", "Ying"],
+      "tags": ["phase3", "auto-pack", "bank", "open-area-kitchen", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank site list", "url": "https://www.r6playbook.com/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Bank Open/Kitchen defense baseline",
+      "map": "Bank",
+      "site": "Open Area / Kitchen",
+      "side": "defense",
+      "objective": "Absorb vertical pressure and force attackers into predictable entry timings.",
+      "setup": "Set denial around common plant vectors and use info utility for swing timing.",
+      "execution": "Trade from prepared angles and deny first plant contact.",
+      "adaptation": "If top control is lost too quickly, shift to compact denial shell.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.72,
+      "operators": ["Smoke", "Mute", "Azami", "Wamai", "Valkyrie"],
+      "tags": ["phase3", "auto-pack", "bank", "open-area-kitchen", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank site list", "url": "https://www.r6playbook.com/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Bank Archives/Tellers attack baseline",
+      "map": "Bank",
+      "site": "Archives / Tellers",
+      "side": "attack",
+      "objective": "Challenge entry extensions and convert quickly before defensive reset.",
+      "setup": "Clear extension utility and maintain flank denial around transition lanes.",
+      "execution": "Force duel isolation with synchronized push and immediate plant conversion.",
+      "adaptation": "If defenders turtle, prioritize trade chain over solo entries.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.70,
+      "operators": ["Ace", "Hibana", "Ying", "Nomad", "Buck"],
+      "tags": ["phase3", "auto-pack", "bank", "archives-tellers", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank site list", "url": "https://www.r6playbook.com/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Auto Bank Archives/Tellers defense baseline",
+      "map": "Bank",
+      "site": "Archives / Tellers",
+      "side": "defense",
+      "objective": "Play for early-info trades and deny straightforward plant pathing.",
+      "setup": "Use shallow extension to waste time while preserving utility for final hit.",
+      "execution": "Retake micro-space only on info, then deny default plant timing.",
+      "adaptation": "If attackers gain quick entry, anchor deep and force post-plant retake.",
+      "patch_version": "Y10S4-Y11S1",
+      "confidence_score": 0.70,
+      "operators": ["Mute", "Smoke", "Azami", "Fenrir", "Valkyrie"],
+      "tags": ["phase3", "auto-pack", "bank", "archives-tellers", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank site list", "url": "https://www.r6playbook.com/maps/bank", "verified": 1}
+      ]
+    }
+  ]
+}

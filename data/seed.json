@@ -1,0 +1,106 @@
+{
+  "maps": [
+    {"name": "Clubhouse", "active_pool": 1},
+    {"name": "Bank", "active_pool": 1},
+    {"name": "Kafe Dostoyevsky", "active_pool": 1},
+    {"name": "Chalet", "active_pool": 1},
+    {"name": "Oregon", "active_pool": 1},
+    {"name": "Border", "active_pool": 1},
+    {"name": "Consulate", "active_pool": 1},
+    {"name": "Skyscraper", "active_pool": 1},
+    {"name": "Nighthaven Labs", "active_pool": 1}
+  ],
+  "sites": [
+    {"map": "Clubhouse", "name": "CCTV / Cash Room", "floor": "2F"},
+    {"map": "Clubhouse", "name": "Church / Arsenal", "floor": "B"},
+    {"map": "Bank", "name": "Lockers / CCTV", "floor": "B"},
+    {"map": "Bank", "name": "CEO Office / Executive Lounge", "floor": "2F"},
+    {"map": "Kafe Dostoyevsky", "name": "Bar / Cocktail Lounge", "floor": "3F"},
+    {"map": "Kafe Dostoyevsky", "name": "Reading Room / Fireplace Hall", "floor": "2F"},
+    {"map": "Oregon", "name": "Laundry / Supply", "floor": "B"},
+    {"map": "Border", "name": "Armory Lockers / Archives", "floor": "2F"},
+    {"map": "Chalet", "name": "Master Bedroom / Office", "floor": "2F"},
+    {"map": "Nighthaven Labs", "name": "Kitchen / Cafeteria", "floor": "1F"}
+  ],
+  "operators": [
+    {"name": "Ace", "side": "attack"},
+    {"name": "Hibana", "side": "attack"},
+    {"name": "Thermite", "side": "attack"},
+    {"name": "Buck", "side": "attack"},
+    {"name": "Sledge", "side": "attack"},
+    {"name": "Nomad", "side": "attack"},
+    {"name": "Ying", "side": "attack"},
+    {"name": "Smoke", "side": "defense"},
+    {"name": "Mute", "side": "defense"},
+    {"name": "Azami", "side": "defense"},
+    {"name": "Solis", "side": "defense"},
+    {"name": "Wamai", "side": "defense"},
+    {"name": "Fenrir", "side": "defense"},
+    {"name": "Valkyrie", "side": "defense"}
+  ],
+  "teams": [
+    {"name": "G2 Esports", "region": "EU"},
+    {"name": "w7m esports", "region": "BR"},
+    {"name": "FaZe Clan", "region": "BR"},
+    {"name": "Team BDS", "region": "EU"}
+  ],
+  "strategies": [
+    {
+      "title": "Clubhouse CCTV/Cash default breach with late Garage split",
+      "map": "Clubhouse",
+      "site": "CCTV / Cash Room",
+      "side": "attack",
+      "objective": "Take CCTV wall with denial clear, pressure rafters and catwalk, then execute on 0:35.",
+      "setup": "Open CCTV wall via Ace/Hibana after clearing rafters utility; establish construction and red-stairs control.",
+      "execution": "Pin rafters from breach while second group swings garage/catwalk; plant behind server rack with smoke cover.",
+      "adaptation": "If hard denial remains, convert into construction crunch and force rotates from cash door.",
+      "patch_version": "Y9S4",
+      "operators": ["Ace", "Hibana", "Buck", "Nomad", "Ying"],
+      "teams": [
+        {"name": "G2 Esports", "event_name": "SI", "event_date": "2024-02-16", "round_context": "attack timeout round"}
+      ],
+      "sources": [
+        {"source_type": "analysis", "title": "Clubhouse attack theory breakdown", "url": "https://siege.gg/news", "verified": 0}
+      ],
+      "tags": ["default", "hard-breach", "split-exec"]
+    },
+    {
+      "title": "Bank basement vertical denial with server crossfires",
+      "map": "Bank",
+      "site": "Lockers / CCTV",
+      "side": "defense",
+      "objective": "Deny default CCTV plant by forcing utility into server/blue before 0:45.",
+      "setup": "Azami barriers on server and default angles, Smoke/Mute hold blue and CCTV, roamers burn time top floor.",
+      "execution": "Collapse roam at 1:00, keep 2 canisters for final execute, swing server on audio call from Valk cams.",
+      "adaptation": "If attackers commit open-area vertical, prioritize hatch denial and retake server with crossfires.",
+      "patch_version": "Y9S4",
+      "operators": ["Smoke", "Mute", "Azami", "Wamai", "Valkyrie"],
+      "teams": [
+        {"name": "w7m esports", "event_name": "Major", "event_date": "2024-11-09", "round_context": "basement hold"}
+      ],
+      "sources": [
+        {"source_type": "analysis", "title": "Bank basement setups", "url": "https://liquipedia.net/rainbowsix/Main_Page", "verified": 0}
+      ],
+      "tags": ["basement", "plant-denial", "crossfire"]
+    },
+    {
+      "title": "Kafe top-down clear into Cocktail execute",
+      "map": "Kafe Dostoyevsky",
+      "site": "Bar / Cocktail Lounge",
+      "side": "attack",
+      "objective": "Secure pixel, freezer, and cocktail control with top-down pressure for late C4-safe plant.",
+      "setup": "Take 2F rapidly, open cocktail angles from new hatch and vertical, clear shield utility with flashes.",
+      "execution": "Ying candelas into cocktail while hard breach applies freezer pressure; plant in bar default with double cover.",
+      "adaptation": "If defenders overextend white stairs, punish with split timing before full execute.",
+      "patch_version": "Y9S4",
+      "operators": ["Ying", "Ace", "Sledge", "Nomad", "Hibana"],
+      "teams": [
+        {"name": "FaZe Clan", "event_name": "Major", "event_date": "2024-05-23", "round_context": "map point attack"}
+      ],
+      "sources": [
+        {"source_type": "vod", "title": "Kafe pro VOD", "url": "https://www.youtube.com/results?search_query=rainbow+six+pro+league+kafe", "verified": 0}
+      ],
+      "tags": ["top-down", "execute", "ying"]
+    }
+  ]
+}

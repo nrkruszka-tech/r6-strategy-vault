@@ -1,0 +1,412 @@
+{
+  "strategies": [
+    {
+      "title": "Clubhouse defense baseline: Master/Gym time-burn extension",
+      "map": "Clubhouse",
+      "site": "Master/Gym",
+      "floor": "2F",
+      "side": "defense",
+      "objective": "Play Master/Gym as the primary hold and force attackers into a late execute through utility drain.",
+      "setup": "Anchor two on site with denial and keep one flex on rotation control; use early roam pressure to burn attacker drones and entry utility.",
+      "execution": "Collapse into crossfires by 0:55 and preserve at least one denial piece for default plant interruption.",
+      "adaptation": "If attackers hard commit to a fast balcony take, trade space and retake with synchronized stair pressure instead of isolated peeks.",
+      "patch_version": "BLAST 2025 Stage 2",
+      "operators": ["Mute", "Smoke", "Wamai", "Azami", "Valkyrie"],
+      "tags": ["phase2", "verified", "site-priority", "time-burn"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "South America League 2025 Stage 2 map/site picks",
+          "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Clubhouse attack baseline: Cash/CCTV split punish",
+      "map": "Clubhouse",
+      "site": "Cash/CCTV",
+      "floor": "2F",
+      "side": "attack",
+      "objective": "Pressure Cash/CCTV with a split to punish the lower-performing hold in sampled matches.",
+      "setup": "Open external breach while a second unit takes map control for flank denial and late pinch timing.",
+      "execution": "Trigger breach pressure first, then swing split entries together to deny isolated defender duels.",
+      "adaptation": "If breach denial stalls, convert to construction-side pressure and force rotates before final execute.",
+      "patch_version": "BLAST 2025 Stage 2",
+      "operators": ["Ace", "Hibana", "Nomad", "Buck", "Ying"],
+      "tags": ["phase2", "verified", "split-exec"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "Six Invitational 2025 South America Qualifier map/site picks",
+          "url": "https://siege.gg/competitions/57-six-invitational-2025-south-america-qualifier",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Bank defense baseline: CEO/Lounge anchor-heavy hold",
+      "map": "Bank",
+      "site": "CEO/Lounge",
+      "floor": "2F",
+      "side": "defense",
+      "objective": "Prioritize CEO/Lounge defensive hold where sampled finals data showed strong conversion.",
+      "setup": "Reinforce long angles and hold crossfires into default execute paths while wasting rappel and drone time.",
+      "execution": "Play man-advantage trades off info and avoid isolated swings until attacker utility is committed.",
+      "adaptation": "If attackers win top control early, rotate to layered denial around plant lanes rather than retaking dry.",
+      "patch_version": "BLAST 2025 Finals",
+      "operators": ["Smoke", "Mute", "Azami", "Wamai", "Fenrir"],
+      "tags": ["phase2", "verified", "anchor"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "North America League 2025 Finals map/site picks",
+          "url": "https://siege.gg/competitions/81-north-america-league-2025-finals",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Bank attack baseline: Open Area/Kitchen targeted clear",
+      "map": "Bank",
+      "site": "Open Area/Kitchen",
+      "floor": "1F",
+      "side": "attack",
+      "objective": "Target Open/Kitchen with structured vertical and flank control where defense underperformed.",
+      "setup": "Secure top floor first, then open vertical pressure on defender fallback positions.",
+      "execution": "Force utility from above before committing a two-lane entry to site.",
+      "adaptation": "If defenders stack site early, skip prolonged vertical and use fast utility dump into execute.",
+      "patch_version": "BLAST 2025 Finals",
+      "operators": ["Buck", "Sledge", "Ace", "Nomad", "Ying"],
+      "tags": ["phase2", "verified", "vertical"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "North America League 2025 Finals map/site picks",
+          "url": "https://siege.gg/competitions/81-north-america-league-2025-finals",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Kafe defense baseline: Service/Cooking utility soak",
+      "map": "Kafe Dostoyevsky",
+      "site": "Service/Cooking",
+      "floor": "1F",
+      "side": "defense",
+      "objective": "Use Service/Cooking as the utility-soak site to maximize attacker time loss before execute.",
+      "setup": "Deploy layered denial on entry choke points and deny free bakery timing.",
+      "execution": "Hold canisters and projectile denial for last 45 seconds and trade from prepared crossfires.",
+      "adaptation": "If attackers force early bakery control, rotate to freezer denial and keep one late flank option.",
+      "patch_version": "BLAST 2025 Stage 2",
+      "operators": ["Smoke", "Mute", "Wamai", "Azami", "Valkyrie"],
+      "tags": ["phase2", "verified", "plant-denial"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "South America League 2025 Stage 2 map/site picks",
+          "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Kafe attack baseline: Bar/Cocktail pressure hit",
+      "map": "Kafe Dostoyevsky",
+      "site": "Bar/Cocktail",
+      "floor": "3F",
+      "side": "attack",
+      "objective": "Prioritize Bar/Cocktail hits as a pressure site where defenders converted less consistently.",
+      "setup": "Take adjacent floor control and burn shield/ADS resources before committing to cocktail swings.",
+      "execution": "Use flash pressure and double-entry timing to dislodge pixel and execute behind cover.",
+      "adaptation": "If cocktail stays locked down, re-time into white stairs with late plant cover from long angles.",
+      "patch_version": "BLAST 2025 Stage 2",
+      "operators": ["Ying", "Ace", "Nomad", "Sledge", "Hibana"],
+      "tags": ["phase2", "verified", "execute"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "South America League 2025 Stage 2 map/site picks",
+          "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Chalet defense baseline: Kitchen/Dining structured crossfires",
+      "map": "Chalet",
+      "site": "Kitchen/Dining",
+      "floor": "1F",
+      "side": "defense",
+      "objective": "Default to Kitchen/Dining and force multi-point attacker clears into prepared crossfires.",
+      "setup": "Secure denial utility around dining/connector while roamers burn entry time on upper floors.",
+      "execution": "Re-collapse by mid-round and hold denial for default plant lanes.",
+      "adaptation": "If attackers bypass roam quickly, prioritize site trade positions over deep retake attempts.",
+      "patch_version": "BLAST 2025 Finals",
+      "operators": ["Smoke", "Mute", "Azami", "Wamai", "Fenrir"],
+      "tags": ["phase2", "verified", "crossfire"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "North America League 2025 Finals map/site picks",
+          "url": "https://siege.gg/competitions/81-north-america-league-2025-finals",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Chalet attack baseline: Bar/Gaming punish route",
+      "map": "Chalet",
+      "site": "Bar/Gaming",
+      "floor": "B",
+      "side": "attack",
+      "objective": "Exploit Bar/Gaming where defense conversion was lower in sampled finals matches.",
+      "setup": "Open pressure lanes from multiple entries and deny defender flank windows early.",
+      "execution": "Pin anchors with two-angle pressure and convert with coordinated utility swing.",
+      "adaptation": "If defenders overinvest in blue hold, shift tempo and hit gaming-side plant space quickly.",
+      "patch_version": "BLAST 2025 Finals",
+      "operators": ["Ace", "Buck", "Nomad", "Ying", "Hibana"],
+      "tags": ["phase2", "verified", "site-target"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "North America League 2025 Finals map/site picks",
+          "url": "https://siege.gg/competitions/81-north-america-league-2025-finals",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Border defense baseline: Archives/Armory control-first hold",
+      "map": "Border",
+      "site": "Archives/Armory",
+      "floor": "2F",
+      "side": "defense",
+      "objective": "Center defense on Archives/Armory with strong map-control denial and trade discipline.",
+      "setup": "Build early map friction at entry points and hold utility to delay final breach timing.",
+      "execution": "Anchor crossfires around default plant vectors and swing only on info confirmation.",
+      "adaptation": "If attackers take top control fast, rotate into contained denial positions and play retake clock.",
+      "patch_version": "BLAST 2025 Finals",
+      "operators": ["Mute", "Smoke", "Wamai", "Azami", "Valkyrie"],
+      "tags": ["phase2", "verified", "map-control"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "APAC League 2025 Finals map/site picks",
+          "url": "https://siege.gg/competitions/83-apac-league-2025-finals",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Border attack baseline: Ventilation/Workshop conversion",
+      "map": "Border",
+      "site": "Ventilation/Workshop",
+      "floor": "1F",
+      "side": "attack",
+      "objective": "Prioritize Ventilation/Workshop attacks to pressure a mid-conversion defensive site.",
+      "setup": "Claim map control around key rotates and clear denial utility before committing to plant lane.",
+      "execution": "Collapse on execute timing with one player dedicated to flank lock and post-plant angles.",
+      "adaptation": "If defenders turtle, force utility dump and entry on a synchronized 20-second burst.",
+      "patch_version": "BLAST 2025 Finals",
+      "operators": ["Ace", "Hibana", "Buck", "Nomad", "Ying"],
+      "tags": ["phase2", "verified", "conversion"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "APAC League 2025 Finals map/site picks",
+          "url": "https://siege.gg/competitions/83-apac-league-2025-finals",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Consulate defense baseline: CEO/Meeting denial shell",
+      "map": "Consulate",
+      "site": "CEO/Meeting",
+      "floor": "2F",
+      "side": "defense",
+      "objective": "Favor CEO/Meeting and deny attacker office conversion with layered utility.",
+      "setup": "Set denial on likely window and hallway paths while maintaining rotate flexibility for anchors.",
+      "execution": "Burn attacker time with selective peeks and hold late denial for plant stop.",
+      "adaptation": "If attackers win windows early, fall to crossfire anchors and play post-breach denial.",
+      "patch_version": "BLAST 2025 Stage 2",
+      "operators": ["Smoke", "Mute", "Wamai", "Azami", "Fenrir"],
+      "tags": ["phase2", "verified", "denial"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "South America League 2025 Stage 2 map/site picks",
+          "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Consulate attack baseline: Garage/Cafeteria structured breach",
+      "map": "Consulate",
+      "site": "Garage/Cafeteria",
+      "floor": "B",
+      "side": "attack",
+      "objective": "Attack Garage/Cafeteria with disciplined breach timing against a lower-performing defensive site.",
+      "setup": "Clear denial vectors first, then stage breach and long-angle support together.",
+      "execution": "Commit breach utility, cut rotates, and plant under layered cover.",
+      "adaptation": "If denial survives, pivot to pressure split rather than forcing a single-lane entry.",
+      "patch_version": "BLAST 2025 Stage 2",
+      "operators": ["Thermite", "Ace", "Nomad", "Buck", "Ying"],
+      "tags": ["phase2", "verified", "breach"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "South America League 2025 Stage 2 map/site picks",
+          "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Skyscraper defense baseline: Kitchen/BBQ high-conversion hold",
+      "map": "Skyscraper",
+      "site": "Kitchen/BBQ",
+      "floor": "1F",
+      "side": "defense",
+      "objective": "Use Kitchen/BBQ as a value site with concentrated utility and close-range trade setups.",
+      "setup": "Protect choke entries and maintain one flex player for rapid crossfire reinforcement.",
+      "execution": "Deny first push, then trade tightly around plant zones without overextending.",
+      "adaptation": "If attackers gain perimeter control, preserve denial for final 30 seconds and hold angles.",
+      "patch_version": "BLAST 2025 Finals",
+      "operators": ["Smoke", "Mute", "Azami", "Wamai", "Fenrir"],
+      "tags": ["phase2", "verified", "close-range"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "APAC League 2025 Finals map/site picks",
+          "url": "https://siege.gg/competitions/83-apac-league-2025-finals",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Skyscraper attack baseline: Tea/Karaoke control split",
+      "map": "Skyscraper",
+      "site": "Tea/Karaoke",
+      "floor": "2F",
+      "side": "attack",
+      "objective": "Target Tea/Karaoke with side pressure and coordinated late-round split.",
+      "setup": "Secure flank lanes and soft-clear utility before exposing execute players.",
+      "execution": "Sync entries through two access points to force crosshair displacement.",
+      "adaptation": "If defense over-anchors site, delay final push and squeeze from secondary route.",
+      "patch_version": "BLAST 2025 Finals",
+      "operators": ["Ace", "Hibana", "Ying", "Nomad", "Buck"],
+      "tags": ["phase2", "verified", "split"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "APAC League 2025 Finals map/site picks",
+          "url": "https://siege.gg/competitions/83-apac-league-2025-finals",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Nighthaven defense baseline: Assembly/Tank denial stack",
+      "map": "Nighthaven Labs",
+      "site": "Assembly/Tank",
+      "floor": "1F",
+      "side": "defense",
+      "objective": "Prioritize Assembly/Tank with layered denial and prebuilt trade positions.",
+      "setup": "Anchor utility around execute chokepoints and pressure attacker setup with active info.",
+      "execution": "Delay final commit and contest plant only with guaranteed trade potential.",
+      "adaptation": "If attackers hard-clear utility early, fall into tighter denial stack and avoid solo fights.",
+      "patch_version": "BLAST 2025 Stage 2",
+      "operators": ["Smoke", "Mute", "Wamai", "Azami", "Valkyrie"],
+      "tags": ["phase2", "verified", "denial-stack"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "South America League 2025 Stage 2 map/site picks",
+          "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Nighthaven attack baseline: Command/Servers pressure plan",
+      "map": "Nighthaven Labs",
+      "site": "Command Center/Servers",
+      "floor": "2F",
+      "side": "attack",
+      "objective": "Hit Command/Servers with structured map control and late execute spacing.",
+      "setup": "Establish staging on primary entry lanes, then strip denial utility in sequence.",
+      "execution": "Time breach and entry together so anchors cannot isolate 1v1s.",
+      "adaptation": "If defenders contest early aggressively, punish overextensions before committing plant.",
+      "patch_version": "BLAST 2025 Stage 2",
+      "operators": ["Ace", "Hibana", "Buck", "Nomad", "Ying"],
+      "tags": ["phase2", "verified", "timing"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "South America League 2025 Stage 2 map/site picks",
+          "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Oregon legacy defense baseline: Dorms/Kids preference",
+      "map": "Oregon",
+      "site": "Dorms/Kids",
+      "floor": "2F",
+      "side": "defense",
+      "objective": "Legacy Oregon reference hold on Dorms/Kids from historical pro data.",
+      "setup": "Set layered denial and route control to force attackers into late utility commitments.",
+      "execution": "Trade from bunk and rotate anchors and deny default plant with late utility.",
+      "adaptation": "If attackers gain attic control quickly, pivot to site crossfires and preserve denial.",
+      "patch_version": "Legacy",
+      "operators": ["Smoke", "Mute", "Wamai", "Azami", "Valkyrie"],
+      "tags": ["phase2", "verified", "legacy"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "Pro League Season 7 Finals map/site picks",
+          "url": "https://siege.gg/competitions/86-pro-league-season-7-finals",
+          "verified": 1
+        },
+        {
+          "source_type": "analysis",
+          "title": "Lair replaced Oregon in competitive map pool",
+          "url": "https://siege.gg/news/lair-to-replace-oregon-in-siege-competitive-map-pool",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "title": "Oregon legacy attack baseline: Laundry/Supply clear plan",
+      "map": "Oregon",
+      "site": "Laundry/Supply",
+      "floor": "B",
+      "side": "attack",
+      "objective": "Legacy Oregon attack route against Laundry/Supply from historical pro samples.",
+      "setup": "Build top-floor control first and remove denial before committing to basement entries.",
+      "execution": "Coordinate utility and pinch timings to deny isolated defender fights.",
+      "adaptation": "If defenders overstack bunker side, pivot pressure and squeeze long rotates.",
+      "patch_version": "Legacy",
+      "operators": ["Thermite", "Ace", "Buck", "Nomad", "Ying"],
+      "tags": ["phase2", "verified", "legacy", "basement"],
+      "sources": [
+        {
+          "source_type": "stats",
+          "title": "Pro League Season 7 Finals map/site picks",
+          "url": "https://siege.gg/competitions/86-pro-league-season-7-finals",
+          "verified": 1
+        },
+        {
+          "source_type": "analysis",
+          "title": "Lair replaced Oregon in competitive map pool",
+          "url": "https://siege.gg/news/lair-to-replace-oregon-in-siege-competitive-map-pool",
+          "verified": 1
+        }
+      ]
+    }
+  ]
+}

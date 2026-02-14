@@ -1,0 +1,426 @@
+{
+  "meta": {
+    "name": "Champion ranked pack",
+    "generated_on": "2026-02-13",
+    "scope": "Clubhouse and Bank",
+    "method": "Public-source inferred high-ELO/pro baseline"
+  },
+  "strategies": [
+    {
+      "title": "Champ Clubhouse CCTV/Cash Attack - Breach + Rafters Pin",
+      "map": "Clubhouse",
+      "site": "CCTV / Cash Room",
+      "side": "attack",
+      "objective": "Open CCTV wall, isolate rafters, plant behind default server pressure.",
+      "setup": "Take garage control and clear rafters utility before hard breach commitment.",
+      "execution": "Breach wall at 0:50-0:40, pinch from catwalk and breach, plant with smoke cover.",
+      "adaptation": "If breach denial survives, pivot to construction crunch and late cash swing.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.78,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Ace", "Thatcher", "Buck", "Nomad", "Ying"],
+      "operator_plans": [
+        {"operator": "Ace", "position": "CCTV exterior -> breach line", "responsibility": "Primary hard breach and plant cover utility"},
+        {"operator": "Thatcher", "position": "CCTV exterior", "responsibility": "Enable breach by clearing denial and ADS windows"},
+        {"operator": "Buck", "position": "Garage rafters/catwalk", "responsibility": "Clear rafters anchors and soft-control rotates"},
+        {"operator": "Nomad", "position": "Flank routes (red/con)", "responsibility": "Lock runouts and late flanks"},
+        {"operator": "Ying", "position": "Breach swing lane", "responsibility": "Candela execute timing for plant entry"}
+      ],
+      "tags": ["champion", "clubhouse", "cctv-cash", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "South America League 2025 Stage 2", "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Clubhouse CCTV/Cash Defense - Rafters Web",
+      "map": "Clubhouse",
+      "site": "CCTV / Cash Room",
+      "side": "defense",
+      "objective": "Deny quick wall convert and keep rafters crossfire alive into final 30 seconds.",
+      "setup": "Reinforce core walls and stack denial on CCTV breach while extending one player to garage.",
+      "execution": "Fall back in layers and deny plant on breach cue with coordinated swing.",
+      "adaptation": "If rafters collapses, hold cash angle net and play retake crossfires.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.78,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Bandit", "Smoke", "Azami", "Wamai", "Valkyrie"],
+      "operator_plans": [
+        {"operator": "Bandit", "position": "CCTV wall", "responsibility": "Primary breach denial and trick timing"},
+        {"operator": "Smoke", "position": "Cash rotate", "responsibility": "Late execute denial and plant stop"},
+        {"operator": "Azami", "position": "Rafters/catwalk", "responsibility": "Shape safe pockets and deny breach sightlines"},
+        {"operator": "Wamai", "position": "Rafters support", "responsibility": "Catch projectiles and protect anchors"},
+        {"operator": "Valkyrie", "position": "Info net (garage/external)", "responsibility": "Call executes and swing timings"}
+      ],
+      "tags": ["champion", "clubhouse", "cctv-cash", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "South America League 2025 Stage 2", "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Clubhouse Church/Arsenal Attack - Top Down Collapse",
+      "map": "Clubhouse",
+      "site": "Church / Arsenal",
+      "side": "attack",
+      "objective": "Win top floor control then force basement split through blue + church.",
+      "setup": "Take map control above site and open vertical pressure before committing entry.",
+      "execution": "Sync blue pressure with church pinch while hard breach opens key wall.",
+      "adaptation": "If blue is overstacked, shift to church/dirt pinch and deny rotates.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.79,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Thermite", "Buck", "Ying", "Nomad", "Gridlock"],
+      "operator_plans": [
+        {"operator": "Thermite", "position": "Church main breach", "responsibility": "Open execute wall and plant lane"},
+        {"operator": "Buck", "position": "Vertical from 1F", "responsibility": "Clear anchors/utility from above"},
+        {"operator": "Ying", "position": "Blue/church entry", "responsibility": "Flash execute for entry and plant"},
+        {"operator": "Nomad", "position": "Main flank routes", "responsibility": "Trap roam retakes and late flanks"},
+        {"operator": "Gridlock", "position": "Execute lane", "responsibility": "Secure post-plant path denial"}
+      ],
+      "tags": ["champion", "clubhouse", "church-arsenal", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "SI 2025 South America Qualifier", "url": "https://siege.gg/competitions/57-six-invitational-2025-south-america-qualifier", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Clubhouse Church/Arsenal Defense - Blue Funnel Denial",
+      "map": "Clubhouse",
+      "site": "Church / Arsenal",
+      "side": "defense",
+      "objective": "Force attackers through utility-heavy choke points and deny plant lanes.",
+      "setup": "Build bunker/blue layers and preserve smoke-style denial for final commit.",
+      "execution": "Play trades around blue/church with info-triggered swings.",
+      "adaptation": "If vertical pressure gets heavy, compress to plant denial shell.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.79,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Smoke", "Mute", "Goyo", "Wamai", "Solis"],
+      "operator_plans": [
+        {"operator": "Smoke", "position": "Church anchor", "responsibility": "Primary late execute denial"},
+        {"operator": "Mute", "position": "Blue/church utility core", "responsibility": "Deny info and breach support"},
+        {"operator": "Goyo", "position": "Blue choke", "responsibility": "Time burn and lane denial"},
+        {"operator": "Wamai", "position": "Blue support", "responsibility": "Projectile denial for bunker hold"},
+        {"operator": "Solis", "position": "Flex around site", "responsibility": "Info and execute cue calls"}
+      ],
+      "tags": ["champion", "clubhouse", "church-arsenal", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "SI 2025 South America Qualifier", "url": "https://siege.gg/competitions/57-six-invitational-2025-south-america-qualifier", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Clubhouse Gym/Bedroom Attack - Balcony Split",
+      "map": "Clubhouse",
+      "site": "Gym / Bedroom",
+      "side": "attack",
+      "objective": "Break jacuzzi/bedroom setup and convert through balcony + construction timing.",
+      "setup": "Take master side utility while securing con flank and west stair pressure.",
+      "execution": "Hit site on dual-front timing with breach pressure and flash support.",
+      "adaptation": "If balcony denied, redirect to construction and force rotate fights.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.75,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Ace", "Hibana", "Sledge", "Nomad", "Ying"],
+      "operator_plans": [
+        {"operator": "Ace", "position": "Jacuzzi wall", "responsibility": "Main hard breach and plant lane"},
+        {"operator": "Hibana", "position": "Secondary breach angles", "responsibility": "Open fallback rotates"},
+        {"operator": "Sledge", "position": "Construction/top clear", "responsibility": "Utility clear and entry support"},
+        {"operator": "Nomad", "position": "Flank control", "responsibility": "Secure stairs and late runouts"},
+        {"operator": "Ying", "position": "Execute entry", "responsibility": "Candela timing for site entry"}
+      ],
+      "tags": ["champion", "clubhouse", "gym-bedroom", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "South America League 2025 Stage 2", "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Clubhouse Gym/Bedroom Defense - Master Delay",
+      "map": "Clubhouse",
+      "site": "Gym / Bedroom",
+      "side": "defense",
+      "objective": "Slow balcony breach progression and force attackers into late-round dry entries.",
+      "setup": "Contest construction early, then fold into gym/master crossfire net.",
+      "execution": "Trade through bedroom/gym pockets and deny default plant at final cue.",
+      "adaptation": "If construction falls instantly, tighten to master and play denial stack.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.75,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Bandit", "Smoke", "Azami", "Jager", "Valkyrie"],
+      "operator_plans": [
+        {"operator": "Bandit", "position": "Jacuzzi wall", "responsibility": "Breach denial timing"},
+        {"operator": "Smoke", "position": "Gym/bed anchor", "responsibility": "Late plant denial"},
+        {"operator": "Azami", "position": "Master/gym shield pockets", "responsibility": "Create safe trade surfaces"},
+        {"operator": "Jager", "position": "Projectile cover zones", "responsibility": "Protect anchor setup from nades"},
+        {"operator": "Valkyrie", "position": "Info cams on balcony/con", "responsibility": "Call execute and swing timings"}
+      ],
+      "tags": ["champion", "clubhouse", "gym-bedroom", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "South America League 2025 Stage 2", "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Clubhouse Bar/Stock Attack - Fast Collapse",
+      "map": "Clubhouse",
+      "site": "Bar / Stock Room",
+      "side": "attack",
+      "objective": "Punish roam-heavy setup with accelerated execute and post-plant locks.",
+      "setup": "Clear roam enough to remove flank threat; hold key stair cutoffs.",
+      "execution": "Execute in under 25 seconds with flash pressure and immediate plant.",
+      "adaptation": "If defenders turtle, fake stock and pivot to bar plant path.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.71,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Ace", "Ying", "Buck", "Nomad", "Capitao"],
+      "operator_plans": [
+        {"operator": "Ace", "position": "Main breach lane", "responsibility": "Open plant access and cover"},
+        {"operator": "Ying", "position": "Primary entry lane", "responsibility": "Flash entry and site displace"},
+        {"operator": "Buck", "position": "Soft clear points", "responsibility": "Clear anchor utility"},
+        {"operator": "Nomad", "position": "Flank paths", "responsibility": "Prevent collapse from roamers"},
+        {"operator": "Capitao", "position": "Plant support lane", "responsibility": "Smoke/fire execute control"}
+      ],
+      "tags": ["champion", "clubhouse", "bar-stockroom", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "South America League 2025 Stage 2", "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Clubhouse Bar/Stock Defense - Utility Squeeze",
+      "map": "Clubhouse",
+      "site": "Bar / Stock Room",
+      "side": "defense",
+      "objective": "Force attackers into narrow entry channels and stall until late-round.",
+      "setup": "Use early roam pressure and utility layering around stock/bar core.",
+      "execution": "Collapse on execute with paired swings and denial utility.",
+      "adaptation": "If roam is cleared early, play deep anchor and retake only on info.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.71,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Smoke", "Mute", "Azami", "Wamai", "Fenrir"],
+      "operator_plans": [
+        {"operator": "Smoke", "position": "Anchor near stock", "responsibility": "Late execute denial"},
+        {"operator": "Mute", "position": "Info denial zones", "responsibility": "Droning disruption"},
+        {"operator": "Azami", "position": "Bar/stock pockets", "responsibility": "Create hard-to-clear cover"},
+        {"operator": "Wamai", "position": "Projectile denial lanes", "responsibility": "Protect anchors"},
+        {"operator": "Fenrir", "position": "Entry choke points", "responsibility": "Force slowed executes"}
+      ],
+      "tags": ["champion", "clubhouse", "bar-stockroom", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "South America League 2025 Stage 2", "url": "https://siege.gg/competitions/72-south-america-league-2025-stage-2", "verified": 1},
+        {"source_type": "analysis", "title": "Clubhouse map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/clubhouse", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Bank Lockers/CCTV Attack - Server Method",
+      "map": "Bank",
+      "site": "Lockers / CCTV",
+      "side": "attack",
+      "objective": "Win server and open basement breach lanes for safe default plant.",
+      "setup": "Take top control for vertical pressure and clear denial before commitment.",
+      "execution": "Pin anchors from server and breach line, then plant with smoke cover.",
+      "adaptation": "If server control stalls, delay and re-hit with second utility wave.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.80,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Thermite", "Ace", "Buck", "Nomad", "Ying"],
+      "operator_plans": [
+        {"operator": "Thermite", "position": "Basement breach lane", "responsibility": "Primary wall open and plant access"},
+        {"operator": "Ace", "position": "Secondary breach/long angle", "responsibility": "Support breach and post-plant control"},
+        {"operator": "Buck", "position": "Vertical from top", "responsibility": "Dislodge anchors and denial"},
+        {"operator": "Nomad", "position": "Flank cutoffs", "responsibility": "Prevent retake flanks"},
+        {"operator": "Ying", "position": "Server entry", "responsibility": "Flash-driven entry for plant"}
+      ],
+      "tags": ["champion", "bank", "lockers-cctv", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Bank Lockers/CCTV Defense - Server Net",
+      "map": "Bank",
+      "site": "Lockers / CCTV",
+      "side": "defense",
+      "objective": "Make server take expensive and deny final plant window with utility stack.",
+      "setup": "Extend above site long enough to burn utility, then return to server crossfires.",
+      "execution": "Contest breach timing and collapse on plant cue with info swings.",
+      "adaptation": "If top floor falls immediately, keep denial for last 30 seconds only.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.80,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Smoke", "Mute", "Azami", "Wamai", "Valkyrie"],
+      "operator_plans": [
+        {"operator": "Smoke", "position": "Server/lockers anchor", "responsibility": "Primary plant denial"},
+        {"operator": "Mute", "position": "Entry denial zones", "responsibility": "Droning and breach support denial"},
+        {"operator": "Azami", "position": "Server shielded pockets", "responsibility": "Shape safe anchor cover"},
+        {"operator": "Wamai", "position": "Server utility layer", "responsibility": "Catch projectile clear attempts"},
+        {"operator": "Valkyrie", "position": "Info cameras", "responsibility": "Call execute and retake cues"}
+      ],
+      "tags": ["champion", "bank", "lockers-cctv", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Bank CEO/Executive Attack - Window Pressure Split",
+      "map": "Bank",
+      "site": "CEO Office / Executive Lounge",
+      "side": "attack",
+      "objective": "Force defender displacement with window pressure and interior split entry.",
+      "setup": "Establish rappel pressure while second unit clears interior swing points.",
+      "execution": "Time dual entry on utility break and plant under long-angle cover.",
+      "adaptation": "If window denial is heavy, convert fully through interior top clear.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.76,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Ace", "Hibana", "Ying", "Nomad", "Sledge"],
+      "operator_plans": [
+        {"operator": "Ace", "position": "Office breach angles", "responsibility": "Hard breach and angle control"},
+        {"operator": "Hibana", "position": "Supplemental hatch/breach", "responsibility": "Open secondary lines"},
+        {"operator": "Ying", "position": "Entry lane", "responsibility": "Displace anchors for plant"},
+        {"operator": "Nomad", "position": "Flank routes", "responsibility": "Trap rotates and retakes"},
+        {"operator": "Sledge", "position": "Interior clear", "responsibility": "Utility removal and entry support"}
+      ],
+      "tags": ["champion", "bank", "ceo-office", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Bank CEO/Executive Defense - Office Crossfire",
+      "map": "Bank",
+      "site": "CEO Office / Executive Lounge",
+      "side": "defense",
+      "objective": "Protect office core and punish isolated window pressure with info swings.",
+      "setup": "Hold one extension layer then fall to office/exec trade network.",
+      "execution": "Deny plant with projectile + smoke timing and pair peaks only.",
+      "adaptation": "If entry is fast, preserve life and trade for post-plant retake.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.76,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Mute", "Smoke", "Azami", "Jager", "Fenrir"],
+      "operator_plans": [
+        {"operator": "Mute", "position": "Office utility core", "responsibility": "Info denial and setup support"},
+        {"operator": "Smoke", "position": "Executive anchor", "responsibility": "Primary execute denial"},
+        {"operator": "Azami", "position": "Office pockets", "responsibility": "Create safe anchor fights"},
+        {"operator": "Jager", "position": "Projectile defense lanes", "responsibility": "Shield anchor utility"},
+        {"operator": "Fenrir", "position": "Entry chokepoints", "responsibility": "Disrupt attack tempo"}
+      ],
+      "tags": ["champion", "bank", "ceo-office", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Bank Open/Kitchen Attack - Vertical Strip",
+      "map": "Bank",
+      "site": "Open Area / Kitchen",
+      "side": "attack",
+      "objective": "Clear defender utility vertically and pinch site through two lanes.",
+      "setup": "Secure top floor quickly and cut defender rotates before execute.",
+      "execution": "Open vertical holes, clear anchors, then push with synchronized entry.",
+      "adaptation": "If defenders stack site, speed up final 25-second commit.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.73,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Buck", "Sledge", "Ace", "Nomad", "Ying"],
+      "operator_plans": [
+        {"operator": "Buck", "position": "Vertical clear lead", "responsibility": "Open and clear anchor spots"},
+        {"operator": "Sledge", "position": "Vertical support", "responsibility": "Reinforce soft-clear pressure"},
+        {"operator": "Ace", "position": "Primary entry lane", "responsibility": "Open plant path and cover"},
+        {"operator": "Nomad", "position": "Flank locks", "responsibility": "Stop retakes from stairs/halls"},
+        {"operator": "Ying", "position": "Site entry", "responsibility": "Flash timing on final hit"}
+      ],
+      "tags": ["champion", "bank", "open-area-kitchen", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Bank Open/Kitchen Defense - Vertical Absorb",
+      "map": "Bank",
+      "site": "Open Area / Kitchen",
+      "side": "defense",
+      "objective": "Absorb top pressure and trade only from preplanned crossfire pockets.",
+      "setup": "Set denial across likely plant channels and keep one flex for info response.",
+      "execution": "Contest executes late, not early; preserve utility for plant moment.",
+      "adaptation": "If vertical control is overwhelming, compress to objective and play retake timer.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.73,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Smoke", "Mute", "Azami", "Wamai", "Solis"],
+      "operator_plans": [
+        {"operator": "Smoke", "position": "Kitchen anchor", "responsibility": "Late execute denial"},
+        {"operator": "Mute", "position": "Info denial lanes", "responsibility": "Slow droning and entry support"},
+        {"operator": "Azami", "position": "Open/kitchen pockets", "responsibility": "Shape defended angles"},
+        {"operator": "Wamai", "position": "Projectile defense", "responsibility": "Protect anchor setup"},
+        {"operator": "Solis", "position": "Flex response path", "responsibility": "Track utility cues and call swings"}
+      ],
+      "tags": ["champion", "bank", "open-area-kitchen", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Bank Archives/Tellers Attack - Split Pressure",
+      "map": "Bank",
+      "site": "Archives / Tellers",
+      "side": "attack",
+      "objective": "Force defender splits through dual-lane pressure and immediate plant conversion.",
+      "setup": "Clear extension utility and secure flank denial before commit.",
+      "execution": "Hit on synchronized call with one player dedicated to plant safety.",
+      "adaptation": "If first lane stalls, flood secondary lane with utility burst.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.71,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Ace", "Hibana", "Ying", "Nomad", "Buck"],
+      "operator_plans": [
+        {"operator": "Ace", "position": "Primary lane breach", "responsibility": "Open and hold plant route"},
+        {"operator": "Hibana", "position": "Secondary breach", "responsibility": "Open backup pressure line"},
+        {"operator": "Ying", "position": "Entry point", "responsibility": "Flash and displace anchors"},
+        {"operator": "Nomad", "position": "Flank denial", "responsibility": "Secure post-plant edges"},
+        {"operator": "Buck", "position": "Utility clear", "responsibility": "Remove defender utility and supports"}
+      ],
+      "tags": ["champion", "bank", "archives-tellers", "attack"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/bank", "verified": 1}
+      ]
+    },
+    {
+      "title": "Champ Bank Archives/Tellers Defense - Delay + Trade",
+      "map": "Bank",
+      "site": "Archives / Tellers",
+      "side": "defense",
+      "objective": "Delay initial entry, force attacker utility drain, and trade into late-round fights.",
+      "setup": "Use shallow extension and preserve core denial for final execute.",
+      "execution": "Take only info-backed fights and deny default plant timing.",
+      "adaptation": "If execute is early, prioritize survive-and-retake over hero peeks.",
+      "patch_version": "Y11S1",
+      "confidence_score": 0.71,
+      "last_verified_date": "2026-02-13",
+      "operators": ["Mute", "Smoke", "Azami", "Fenrir", "Valkyrie"],
+      "operator_plans": [
+        {"operator": "Mute", "position": "Setup denial lanes", "responsibility": "Disrupt info and breaches"},
+        {"operator": "Smoke", "position": "Anchor close to plant lanes", "responsibility": "Final execute denial"},
+        {"operator": "Azami", "position": "Archives/tellers pockets", "responsibility": "Build survivable trades"},
+        {"operator": "Fenrir", "position": "Entry chokepoints", "responsibility": "Slow attack timing"},
+        {"operator": "Valkyrie", "position": "Info network", "responsibility": "Call pushes and retake windows"}
+      ],
+      "tags": ["champion", "bank", "archives-tellers", "defense"],
+      "sources": [
+        {"source_type": "stats", "title": "North America League 2025 Finals", "url": "https://siege.gg/competitions/81-north-america-league-2025-finals", "verified": 1},
+        {"source_type": "analysis", "title": "Bank map blueprint", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/bank", "verified": 1}
+      ]
+    }
+  ]
+}

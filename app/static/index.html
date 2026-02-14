@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R6 Pro Strategy Vault</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>R6 Pro Strategy Vault</h1>
+    <p>Store and query attacking/defending plans by map and site.</p>
+  </header>
+
+  <main>
+    <section class="panel filters">
+      <h2>Filters</h2>
+      <div class="presets">
+        <button type="button" class="preset-btn" data-preset="best-verified">Best Verified</button>
+        <button type="button" class="preset-btn" data-preset="recently-verified">Recently Verified</button>
+        <button type="button" class="preset-btn" data-preset="needs-reverify">Needs Re-Verification</button>
+      </div>
+      <div class="grid">
+        <label>Map
+          <select id="filter-map"><option value="">All maps</option></select>
+        </label>
+        <label>Site
+          <select id="filter-site"><option value="">All sites</option></select>
+        </label>
+        <label>Side
+          <select id="filter-side">
+            <option value="">Both</option>
+            <option value="attack">Attack</option>
+            <option value="defense">Defense</option>
+          </select>
+        </label>
+        <label>Tag
+          <input id="filter-tag" placeholder="hard-breach" />
+        </label>
+        <label>Min confidence
+          <input id="filter-min-confidence" type="number" min="0" max="1" step="0.01" placeholder="0.70" />
+        </label>
+        <label>Verified after
+          <input id="filter-verified-after" type="date" />
+        </label>
+        <label>Stale days
+          <input id="filter-stale-days" type="number" min="0" step="1" placeholder="30" />
+        </label>
+        <label>Sort
+          <select id="filter-sort">
+            <option value="updated_desc">Recently updated</option>
+            <option value="confidence_desc">Highest confidence</option>
+            <option value="confidence_asc">Lowest confidence</option>
+            <option value="verified_desc">Most recently verified</option>
+            <option value="updated_asc">Oldest updated</option>
+          </select>
+        </label>
+        <label class="inline-check">
+          <input id="filter-verified-only" type="checkbox" />
+          Verified only
+        </label>
+      </div>
+      <button id="refresh">Search</button>
+    </section>
+
+    <section class="panel form-panel">
+      <h2>Add Strategy</h2>
+      <form id="create-form">
+        <div class="grid">
+          <label>Title<input name="title" required /></label>
+          <label>Map<input name="map" required /></label>
+          <label>Site<input name="site" /></label>
+          <label>Side
+            <select name="side" required>
+              <option value="attack">Attack</option>
+              <option value="defense">Defense</option>
+            </select>
+          </label>
+          <label>Patch<input name="patch_version" placeholder="Y9S4" /></label>
+          <label>Confidence (0-1)<input name="confidence_score" type="number" min="0" max="1" step="0.01" placeholder="0.72" /></label>
+          <label>Last verified<input name="last_verified_date" type="date" /></label>
+          <label>Map floor image URL<input name="map_floor_image_url" type="url" placeholder="https://..." /></label>
+          <label>Map floor image path<input name="map_floor_image_path" placeholder="/images/maps/clubhouse/2f.png" /></label>
+          <label>Map floor label<input name="map_floor_label" placeholder="Clubhouse 2F" /></label>
+          <label>Map floor key<input name="map_floor_key" placeholder="2F" /></label>
+          <label>Site image URL<input name="site_image_url" type="url" placeholder="https://..." /></label>
+          <label>Site image path<input name="site_image_path" placeholder="/images/sites/clubhouse/cctv-cash.png" /></label>
+          <label>Site image label<input name="site_image_label" placeholder="CCTV default plant view" /></label>
+          <label>Operators (comma-separated)<input name="operators" placeholder="Ace, Nomad, Buck" /></label>
+          <label>Tags (comma-separated)<input name="tags" placeholder="split-exec, default" /></label>
+        </div>
+        <label>Objective<textarea name="objective" required></textarea></label>
+        <label>Setup<textarea name="setup" required></textarea></label>
+        <label>Execution<textarea name="execution" required></textarea></label>
+        <label>Adaptation<textarea name="adaptation"></textarea></label>
+        <label>Source title<input name="source_title" placeholder="VOD review" /></label>
+        <label>Source URL<input name="source_url" type="url" placeholder="https://..." /></label>
+        <button type="submit">Save Strategy</button>
+      </form>
+      <p id="form-status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Strategies</h2>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <div id="image-modal" class="image-modal hidden" aria-hidden="true">
+    <div class="image-modal-panel">
+      <div class="image-modal-controls">
+        <button id="image-modal-close" type="button">Close</button>
+        <button id="image-zoom-in" type="button">Zoom +</button>
+        <button id="image-zoom-out" type="button">Zoom -</button>
+        <button id="image-zoom-reset" type="button">Reset</button>
+        <button id="image-pan-up" type="button">Up</button>
+        <button id="image-pan-down" type="button">Down</button>
+        <button id="image-pan-left" type="button">Left</button>
+        <button id="image-pan-right" type="button">Right</button>
+      </div>
+      <div class="image-modal-canvas">
+        <img id="modal-image" alt="Site map detail" />
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
