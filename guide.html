@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R6 Strategy Vault — Field Manual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080c14;
+      --surface: #0e1421;
+      --card: #141c2d;
+      --border: #1c2b44;
+      --text: #b8c4da;
+      --heading: #e4eaf4;
+      --muted: #5d6f8a;
+      --accent: #e8872a;
+      --accent-dim: rgba(232, 135, 42, 0.12);
+      --blue: #4da6ff;
+      --blue-dim: rgba(77, 166, 255, 0.1);
+      --green: #3fb950;
+      --green-dim: rgba(63, 185, 80, 0.1);
+      --red: #f85149;
+      --red-dim: rgba(248, 81, 73, 0.1);
+      --code-bg: #0a0f1a;
+      --nav-w: 260px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+    body {
+      font-family: 'Barlow', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 50%, rgba(232,135,42,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 20%, rgba(77,166,255,0.03) 0%, transparent 50%),
+        var(--bg);
+      min-height: 100vh;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+    /* Progress Bar */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: var(--accent); z-index: 200; width: 0;
+      transition: width 0.1s linear;
+    }
+
+    /* Mobile Toggle */
+    .mobile-toggle {
+      display: none; position: fixed; top: 0.75rem; left: 0.75rem; z-index: 150;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 0.5rem 0.75rem; border-radius: 6px; cursor: pointer;
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; width: var(--nav-w); height: 100vh;
+      background: var(--surface); border-right: 1px solid var(--border);
+      padding: 2rem 1.25rem; overflow-y: auto; z-index: 100;
+    }
+    .nav-header {
+      font-family: 'Chakra Petch', sans-serif; font-weight: 700;
+      font-size: 0.85rem; letter-spacing: 0.15em; color: var(--accent);
+      text-shadow: 0 0 20px rgba(232,135,42,0.25);
+    }
+    .nav-sub {
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.65rem;
+      letter-spacing: 0.3em; color: var(--muted); margin-bottom: 2rem;
+      padding-bottom: 1rem; border-bottom: 1px solid var(--border);
+    }
+    nav ul { list-style: none; }
+    nav li { margin-bottom: 0.2rem; }
+    nav a {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.45rem 0.75rem; border-radius: 6px; color: var(--muted);
+      text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      transition: all 0.15s;
+    }
+    nav a:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    nav a.active { color: var(--accent); background: var(--accent-dim); }
+    .nav-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+      color: var(--muted); min-width: 1.5rem;
+    }
+    nav a.active .nav-num { color: var(--accent); }
+
+    /* Main */
+    main {
+      margin-left: var(--nav-w); max-width: 780px;
+      padding: 2.5rem 3rem 6rem;
+    }
+
+    /* Hero */
+    .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--border); }
+    .hero-badge {
+      display: inline-block; font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.25em;
+      color: var(--accent); border: 1px solid rgba(232,135,42,0.4);
+      padding: 0.2rem 0.65rem; border-radius: 3px; margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Chakra Petch', sans-serif; font-size: 2.5rem;
+      font-weight: 700; color: var(--heading); line-height: 1.15; margin-bottom: 0.75rem;
+    }
+    .hero-sub { font-size: 1.05rem; color: var(--text); margin-bottom: 1.5rem; max-width: 580px; }
+    .hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+    .hero-stat-value {
+      font-family: 'Chakra Petch', sans-serif; font-size: 1.5rem;
+      font-weight: 700; color: var(--heading); display: block;
+    }
+    .hero-stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; }
+
+    /* Sections */
+    section { margin-bottom: 3.5rem; scroll-margin-top: 2rem; }
+    section > h2 {
+      font-family: 'Chakra Petch', sans-serif; font-size: 1.5rem;
+      font-weight: 700; color: var(--heading); margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem; border-bottom: 2px solid var(--accent);
+      display: flex; align-items: baseline; gap: 0.75rem;
+    }
+    .sn {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+      color: var(--accent); opacity: 0.6;
+    }
+    h3 {
+      font-family: 'Chakra Petch', sans-serif; font-size: 1.1rem;
+      font-weight: 700; color: var(--blue); margin: 2rem 0 0.6rem;
+    }
+    p { margin-bottom: 1rem; }
+    strong { color: var(--heading); font-weight: 600; }
+    ul, ol { margin: 0.5rem 0 1.25rem; padding-left: 1.5rem; }
+    li { margin-bottom: 0.35rem; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Architecture Diagram */
+    .arch { display: flex; align-items: center; justify-content: center; gap: 0; margin: 2rem 0; flex-wrap: wrap; }
+    .arch-node {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.1rem 1.3rem; text-align: center; min-width: 140px;
+    }
+    .arch-node b { font-family: 'Chakra Petch', sans-serif; font-size: 0.9rem; color: var(--heading); display: block; margin-bottom: 0.25rem; }
+    .arch-node .tech { font-size: 0.75rem; color: var(--muted); }
+    .arch-node .files { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--blue); margin-top: 0.3rem; }
+    .arch-arr {
+      display: flex; flex-direction: column; align-items: center; padding: 0 0.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--muted);
+    }
+    .arch-arr .arrows { font-size: 1.3rem; color: var(--accent); line-height: 1; }
+
+    /* File Tree */
+    .ftree {
+      background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 1.1rem 1.25rem; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem; line-height: 1.9; margin: 1.25rem 0; overflow-x: auto;
+    }
+    .ftree .d { color: var(--blue); }
+    .ftree .f { color: var(--text); }
+    .ftree .c { color: var(--muted); font-style: italic; }
+
+    /* Code Blocks */
+    .cb { margin: 1.25rem 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .cb-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted);
+      background: rgba(255,255,255,0.025); padding: 0.35rem 1rem; border-bottom: 1px solid var(--border);
+    }
+    .cb pre {
+      margin: 0; padding: 1rem; overflow-x: auto; background: var(--code-bg);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; line-height: 1.65; color: var(--text);
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85em; color: var(--blue);
+      background: rgba(77,166,255,0.08); padding: 0.1em 0.3em; border-radius: 3px;
+    }
+    .cb code { background: none; padding: 0; color: inherit; }
+    .cm { color: var(--muted); }
+
+    /* Callouts */
+    .co {
+      border-radius: 8px; padding: 0.9rem 1.1rem; margin: 1.25rem 0; border-left: 3px solid;
+    }
+    .co-t {
+      font-family: 'Chakra Petch', sans-serif; font-weight: 700;
+      font-size: 0.8rem; letter-spacing: 0.05em; margin-bottom: 0.4rem;
+    }
+    .co p:last-child { margin-bottom: 0; }
+    .co-info { background: var(--blue-dim); border-color: var(--blue); }
+    .co-info .co-t { color: var(--blue); }
+    .co-tip { background: var(--green-dim); border-color: var(--green); }
+    .co-tip .co-t { color: var(--green); }
+    .co-warn { background: var(--red-dim); border-color: var(--red); }
+    .co-warn .co-t { color: var(--red); }
+    .co-accent { background: var(--accent-dim); border-color: var(--accent); }
+    .co-accent .co-t { color: var(--accent); }
+
+    /* Prompt Examples */
+    .pe { margin: 1rem 0; border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.9rem; }
+    .pe-label {
+      font-family: 'Chakra Petch', sans-serif; font-weight: 700;
+      font-size: 0.7rem; letter-spacing: 0.1em; margin-bottom: 0.3rem;
+    }
+    .pe-bad { background: var(--red-dim); border-left: 3px solid var(--red); }
+    .pe-bad .pe-label { color: var(--red); }
+    .pe-good { background: var(--green-dim); border-left: 3px solid var(--green); }
+    .pe-good .pe-label { color: var(--green); }
+
+    /* Hosting Cards */
+    .hc {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.1rem; margin: 0.75rem 0;
+    }
+    .hc h4 { font-family: 'Chakra Petch', sans-serif; color: var(--heading); margin-bottom: 0.4rem; }
+    .hc-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+    .hc-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+      padding: 0.1rem 0.45rem; border-radius: 3px;
+      background: var(--accent-dim); color: var(--accent);
+    }
+
+    /* Step List */
+    .steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .steps li {
+      counter-increment: step; padding: 0.6rem 0 0.6rem 2.5rem; position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      position: absolute; left: 0; top: 0.6rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      color: var(--accent); font-weight: 600;
+    }
+    .steps li:last-child { border-bottom: none; }
+
+    /* Glossary */
+    .gl { display: grid; gap: 0; margin-top: 1rem; }
+    .gl-item { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+    .gl-item:last-child { border-bottom: none; }
+    .gl-item dt {
+      font-family: 'JetBrains Mono', monospace; font-weight: 600;
+      color: var(--accent); font-size: 0.85rem;
+    }
+    .gl-item dd { font-size: 0.9rem; }
+
+    /* Mobile */
+    @media (max-width: 860px) {
+      nav { transform: translateX(-100%); transition: transform 0.3s ease; }
+      nav.open { transform: translateX(0); box-shadow: 4px 0 24px rgba(0,0,0,0.6); }
+      .mobile-toggle { display: block; }
+      main { margin-left: 0; padding: 3.5rem 1.25rem 4rem; }
+      .hero h1 { font-size: 1.8rem; }
+      .arch { flex-direction: column; }
+      .arch-arr .arrows { transform: rotate(90deg); }
+      .gl-item { grid-template-columns: 1fr; gap: 0.25rem; }
+    }
+    @media print {
+      nav, .mobile-toggle, .progress-bar { display: none !important; }
+      main { margin-left: 0; max-width: 100%; }
+      body { background: #fff; color: #222; }
+      .hero h1, h2, h3, strong { color: #111; }
+      .cb pre, .ftree { background: #f5f5f5; border-color: #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progress"></div>
+  <button class="mobile-toggle" id="mob-toggle">MENU</button>
+
+  <nav id="nav">
+    <div class="nav-header">R6 STRATEGY VAULT</div>
+    <div class="nav-sub">FIELD MANUAL</div>
+    <ul>
+      <li><a href="#what-you-built"><span class="nav-num">01</span> What You Built</a></li>
+      <li><a href="#how-it-works"><span class="nav-num">02</span> How Web Apps Work</a></li>
+      <li><a href="#database"><span class="nav-num">03</span> Your Database</a></li>
+      <li><a href="#api"><span class="nav-num">04</span> Your API</a></li>
+      <li><a href="#frontend"><span class="nav-num">05</span> Your Frontend</a></li>
+      <li><a href="#hosting"><span class="nav-num">06</span> Hosting</a></li>
+      <li><a href="#codex"><span class="nav-num">07</span> Working with Codex</a></li>
+      <li><a href="#next-steps"><span class="nav-num">08</span> Next Steps</a></li>
+      <li><a href="#glossary"><span class="nav-num">09</span> Glossary</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-badge">FIELD MANUAL</div>
+      <h1>R6 Strategy Vault</h1>
+      <p class="hero-sub">Everything you need to understand what you built, how it works, and where to take it next.</p>
+      <div class="hero-stats">
+        <div><span class="hero-stat-value">540</span><span class="hero-stat-label">LINES OF PYTHON</span></div>
+        <div><span class="hero-stat-value">14</span><span class="hero-stat-label">DATABASE TABLES</span></div>
+        <div><span class="hero-stat-value">5</span><span class="hero-stat-label">API ENDPOINTS</span></div>
+        <div><span class="hero-stat-value">75+</span><span class="hero-stat-label">OPERATORS</span></div>
+      </div>
+    </header>
+
+    <!-- 01 WHAT YOU BUILT -->
+    <section id="what-you-built">
+      <h2><span class="sn">01</span> What You Built</h2>
+      <p>Codex built you a <strong>full-stack web application</strong>. That sounds intimidating, but it just means your project has three layers that work together:</p>
+
+      <div class="arch">
+        <div class="arch-node">
+          <b>Your Browser</b>
+          <div class="tech">HTML + CSS + JavaScript</div>
+          <div class="files">index.html, styles.css, app.js</div>
+        </div>
+        <div class="arch-arr">
+          <span>REQUEST</span>
+          <div class="arrows">&harr;</div>
+          <span>JSON</span>
+        </div>
+        <div class="arch-node">
+          <b>Python Server</b>
+          <div class="tech">stdlib http.server</div>
+          <div class="files">server.py</div>
+        </div>
+        <div class="arch-arr">
+          <span>SQL</span>
+          <div class="arrows">&harr;</div>
+          <span>ROWS</span>
+        </div>
+        <div class="arch-node">
+          <b>SQLite Database</b>
+          <div class="tech">SQLite3</div>
+          <div class="files">r6_strats.sqlite3</div>
+        </div>
+      </div>
+
+      <p>The <strong>frontend</strong> is what you see in the browser. The <strong>backend</strong> is the Python server that handles requests and talks to the database. The <strong>database</strong> stores all your strategies, operators, maps, and tags.</p>
+
+      <h3>Your Files</h3>
+      <div class="ftree">
+        <span class="d">app/</span><br>
+        &nbsp;&nbsp;<span class="f">server.py</span> <span class="c">-- The backend: handles requests, talks to DB</span><br>
+        &nbsp;&nbsp;<span class="d">static/</span> <span class="c">-- Everything the browser sees</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="f">index.html</span> <span class="c">-- Page structure</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="f">styles.css</span> <span class="c">-- Visual styling</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="f">app.js</span> <span class="c">-- Interactive behavior</span><br>
+        <span class="d">data/</span> <span class="c">-- Strategy data packs (JSON files)</span><br>
+        &nbsp;&nbsp;<span class="f">seed.json</span> <span class="c">-- Starting data</span><br>
+        &nbsp;&nbsp;<span class="f">phase2_research.json</span> <span class="c">-- Pro-league research</span><br>
+        &nbsp;&nbsp;<span class="f">champion_ranked_pack.json</span> <span class="c">-- Champion-level strats</span><br>
+        <span class="d">db/</span><br>
+        &nbsp;&nbsp;<span class="f">schema.sql</span> <span class="c">-- Database blueprint (tables + rules)</span><br>
+        &nbsp;&nbsp;<span class="f">r6_strats.sqlite3</span> <span class="c">-- The actual database file</span><br>
+        <span class="d">scripts/</span> <span class="c">-- Setup and maintenance</span><br>
+        &nbsp;&nbsp;<span class="f">init_db.py</span> <span class="c">-- Creates the database from schema</span><br>
+        &nbsp;&nbsp;<span class="f">migrate_*.py</span> <span class="c">-- Database upgrades</span>
+      </div>
+
+      <h3>Tech Stack</h3>
+      <ul>
+        <li><strong>Python</strong> for the backend &mdash; popular, readable, comes pre-installed on Mac</li>
+        <li><strong>SQLite</strong> for the database &mdash; no setup needed, lives in a single file</li>
+        <li><strong>Vanilla HTML/CSS/JS</strong> for the frontend &mdash; no framework, just the raw building blocks</li>
+      </ul>
+    </section>
+
+    <!-- 02 HOW WEB APPS WORK -->
+    <section id="how-it-works">
+      <h2><span class="sn">02</span> How Web Apps Work</h2>
+      <p>Every website works the same way: your browser (the <strong>client</strong>) sends requests to another program (the <strong>server</strong>), and the server sends back responses. They communicate using a protocol called <strong>HTTP</strong>.</p>
+
+      <h3>What Happens When You Click "Search"</h3>
+      <ol>
+        <li><strong>JavaScript builds a URL</strong> from your filters: <code>/api/strategies?map=Bank&amp;side=attack</code></li>
+        <li><strong>Your browser sends an HTTP GET request</strong> to that URL</li>
+        <li><strong>The Python server receives it</strong> in its <code>do_GET</code> method</li>
+        <li><strong>The server builds a SQL query</strong> and asks the database for matching strategies</li>
+        <li><strong>The database returns rows</strong> of data</li>
+        <li><strong>The server packages the rows as JSON</strong> and sends the HTTP response back</li>
+        <li><strong>JavaScript receives the JSON</strong> and builds the strategy cards you see on screen</li>
+      </ol>
+
+      <div class="co co-info">
+        <div class="co-t">KEY TERMS</div>
+        <p><strong>HTTP</strong> &mdash; The rules browsers and servers use to talk. Every URL starts with http:// or https://.</p>
+        <p><strong>JSON</strong> &mdash; A text format for data. Looks like: <code>{"map": "Bank", "side": "attack"}</code>. It's how your API sends data back and forth.</p>
+      </div>
+    </section>
+
+    <!-- 03 YOUR DATABASE -->
+    <section id="database">
+      <h2><span class="sn">03</span> Your Database</h2>
+      <p>A database is <strong>organized storage with rules</strong>. Think of it like a collection of spreadsheets, except the database enforces rules about what data is valid. You can't accidentally put a player name in a map column.</p>
+      <p><strong>SQLite</strong> is the specific database your project uses. Unlike most databases that run as separate programs, SQLite stores everything in a single file: <code>r6_strats.sqlite3</code>.</p>
+
+      <h3>Your Schema (the Blueprint)</h3>
+      <p>The file <code>db/schema.sql</code> defines your database structure. Here's the most important table:</p>
+      <div class="cb">
+        <div class="cb-label">db/schema.sql &mdash; the strategies table</div>
+        <pre><code>CREATE TABLE IF NOT EXISTS strategies (
+  id INTEGER PRIMARY KEY,            <span class="cm">-- unique ID, auto-generated</span>
+  title TEXT NOT NULL,                <span class="cm">-- name of the strategy</span>
+  map_id INTEGER NOT NULL             <span class="cm">-- links to the maps table</span>
+    REFERENCES maps(id),
+  site_id INTEGER                     <span class="cm">-- links to the sites table</span>
+    REFERENCES sites(id),
+  side TEXT NOT NULL                   <span class="cm">-- 'attack' or 'defense'</span>
+    CHECK (side IN ('attack','defense')),
+  objective TEXT NOT NULL,            <span class="cm">-- what you're trying to do</span>
+  setup TEXT NOT NULL,                <span class="cm">-- how to set up</span>
+  execution TEXT NOT NULL,            <span class="cm">-- how to execute</span>
+  adaptation TEXT,                    <span class="cm">-- backup plans</span>
+  confidence_score REAL,              <span class="cm">-- 0.0 to 1.0</span>
+  last_verified_date TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);</code></pre>
+      </div>
+
+      <h3>How Tables Connect</h3>
+      <p>Notice <code>map_id INTEGER REFERENCES maps(id)</code> above? That's a <strong>foreign key</strong> &mdash; a link between tables. It means every strategy must belong to a valid map. If someone tries to create a strategy for a map that doesn't exist, the database blocks it.</p>
+      <p>Your project has several of these relationships:</p>
+      <ul>
+        <li>A <strong>strategy</strong> belongs to a <strong>map</strong> and optionally a <strong>site</strong></li>
+        <li>A strategy can have many <strong>operators</strong> (through the <code>strategy_operators</code> table)</li>
+        <li>A strategy can have many <strong>tags</strong> (through the <code>strategy_tags</code> table)</li>
+        <li>A strategy can have many <strong>sources</strong> (VOD links, analysis articles)</li>
+        <li>Each operator can have a <strong>plan</strong> within a strategy (position + responsibility)</li>
+      </ul>
+
+      <div class="co co-tip">
+        <div class="co-t">DEEP DIVE</div>
+        <p>The <code>strategy_operators</code> table is what's called a <strong>join table</strong> (or junction table). It exists because one strategy can have many operators, and one operator can appear in many strategies. The join table sits in the middle and connects them. This is a fundamental database pattern you'll see everywhere.</p>
+      </div>
+    </section>
+
+    <!-- 04 YOUR API -->
+    <section id="api">
+      <h2><span class="sn">04</span> Your API</h2>
+      <p><strong>API</strong> stands for Application Programming Interface. Think of it as a restaurant menu: the frontend can only "order" things that are on the menu. Your server defines what's available.</p>
+
+      <h3>Your Endpoints</h3>
+      <p>An <strong>endpoint</strong> is a specific URL your API responds to. Here are yours:</p>
+      <div class="cb">
+        <div class="cb-label">API endpoints</div>
+        <pre><code>GET  /api/maps          <span class="cm">-- list all maps</span>
+GET  /api/meta          <span class="cm">-- get sites, floor images, site images</span>
+GET  /api/strategies    <span class="cm">-- search/filter strategies</span>
+POST /api/strategies    <span class="cm">-- create a new strategy</span>
+POST /api/strategy-notes <span class="cm">-- add/update notes</span></code></pre>
+      </div>
+      <p><strong>GET</strong> means "give me data." <strong>POST</strong> means "here's new data to save." This pattern is called <strong>REST</strong>.</p>
+
+      <h3>Follow the Request</h3>
+      <p>Let's trace what happens when you search for Bank attack strats. It starts in your browser:</p>
+      <div class="cb">
+        <div class="cb-label">app.js &mdash; building and sending the request</div>
+        <pre><code>async function fetchStrategies() {
+  const params = new URLSearchParams();
+  const map = document.getElementById('filter-map').value;
+  const side = document.getElementById('filter-side').value;
+
+  if (map) params.set('map', map);     <span class="cm">// adds ?map=Bank</span>
+  if (side) params.set('side', side);   <span class="cm">// adds &amp;side=attack</span>
+
+  <span class="cm">// Send the HTTP request to the server</span>
+  const res = await fetch(`/api/strategies?${params}`);
+  const data = await res.json();        <span class="cm">// parse the JSON response</span>
+  renderStrategies(data);               <span class="cm">// build the HTML cards</span>
+}</code></pre>
+      </div>
+      <p>The server receives this in <code>server.py</code>:</p>
+      <div class="cb">
+        <div class="cb-label">server.py &mdash; handling the request (simplified)</div>
+        <pre><code>def do_GET(self):
+    parsed = urlparse(self.path)
+    if parsed.path == "/api/strategies":
+        return self.get_strategies(parse_qs(parsed.query))
+    <span class="cm"># ...other routes...</span>
+
+def get_strategies(self, params):
+    map_name = params.get("map", [None])[0]  <span class="cm">// "Bank"</span>
+
+    filters = []
+    values = []
+    if map_name:
+        filters.append("m.name = ?")  <span class="cm">// safe parameterized query</span>
+        values.append(map_name)
+
+    rows = conn.execute(f"""
+        SELECT st.*, m.name AS map
+        FROM strategies st
+        JOIN maps m ON m.id = st.map_id
+        WHERE {" AND ".join(filters)}
+    """, values).fetchall()
+
+    self._send_json(strategies)  <span class="cm">// send back as JSON</span></code></pre>
+      </div>
+
+      <div class="co co-tip">
+        <div class="co-t">DEEP DIVE &mdash; PARAMETERIZED QUERIES</div>
+        <p>See <code>m.name = ?</code> with the value passed separately? That's a <strong>parameterized query</strong>. It prevents a security attack called <strong>SQL injection</strong>, where someone could type malicious code into a search box to mess with your database. The <code>?</code> placeholder tells SQLite "treat this as data, not as code." This is one of the most important security practices in web development.</p>
+      </div>
+    </section>
+
+    <!-- 05 YOUR FRONTEND -->
+    <section id="frontend">
+      <h2><span class="sn">05</span> Your Frontend</h2>
+      <p>Your frontend is three files, each with a specific job:</p>
+      <ul>
+        <li><strong>HTML</strong> (<code>index.html</code>) = <strong>Structure</strong> &mdash; what elements exist on the page: the filter form, the strategy cards, the image viewer</li>
+        <li><strong>CSS</strong> (<code>styles.css</code>) = <strong>Style</strong> &mdash; how those elements look: dark theme, rounded corners, spacing, colors</li>
+        <li><strong>JavaScript</strong> (<code>app.js</code>) = <strong>Behavior</strong> &mdash; what happens when you interact: clicking Search, saving notes, opening images</li>
+      </ul>
+      <p>This is called <strong>vanilla</strong> frontend development &mdash; no framework like React or Vue, just the raw building blocks. It's a great starting point because you see exactly how everything works with nothing hidden behind abstractions.</p>
+
+      <div class="co co-info">
+        <div class="co-t">FRAMEWORK VS. VANILLA</div>
+        <p>Your <code>initial_ideas.md</code> file mentions React. A <strong>framework</strong> gives you pre-built patterns for building complex UIs (like the interactive strategy board with drag-and-drop). Vanilla JS works great for what you have now, but the strategy board would be a good reason to eventually move to React. Think of it like going from building with raw wood to using pre-fabricated parts &mdash; both build a house, but pre-fab is faster for complex builds.</p>
+      </div>
+    </section>
+
+    <!-- 06 HOSTING -->
+    <section id="hosting">
+      <h2><span class="sn">06</span> Hosting</h2>
+      <p>Right now your app only runs on your computer. When you go to <code>localhost:8080</code>, "localhost" literally means "this computer." Nobody else can see it.</p>
+      <p><strong>Hosting</strong> means putting your code on a computer that's always on, always connected to the internet, and has a public URL anyone can visit.</p>
+
+      <div class="co co-warn">
+        <div class="co-t">THE SQLITE CHALLENGE</div>
+        <p>Most hosting platforms use <strong>ephemeral filesystems</strong> &mdash; they can wipe and recreate your app's files at any time (during deploys, restarts, or scaling). Since your database is a file (<code>r6_strats.sqlite3</code>), <strong>it would get deleted</strong>. Each hosting option below notes how to handle this.</p>
+      </div>
+
+      <h3>Your Options</h3>
+
+      <div class="hc">
+        <h4>PythonAnywhere</h4>
+        <div class="hc-tags"><span class="hc-tag">FREE TIER</span><span class="hc-tag">EASIEST</span><span class="hc-tag">PYTHON-NATIVE</span></div>
+        <p>Purpose-built for Python web apps. Create an account, upload your files (or clone from GitHub), configure the web app to point to your server, and you're live at <code>yourusername.pythonanywhere.com</code>.</p>
+        <p><strong>SQLite works here</strong> &mdash; files persist between deploys. This is the easiest path.</p>
+        <p><strong>Limitations:</strong> Free tier is slow and doesn't allow custom domains.</p>
+      </div>
+
+      <div class="hc">
+        <h4>Railway</h4>
+        <div class="hc-tags"><span class="hc-tag">FREE TIER ($5/MO CREDIT)</span><span class="hc-tag">MODERN</span><span class="hc-tag">AUTO-DEPLOY</span></div>
+        <p>Connect your GitHub repo, and Railway auto-deploys every time you push code. Very modern developer experience. Your app gets a URL like <code>yourapp.up.railway.app</code>.</p>
+        <p><strong>SQLite:</strong> Ephemeral filesystem. You'd need to add a <strong>persistent volume</strong> (Railway supports this) or switch to their PostgreSQL add-on.</p>
+      </div>
+
+      <div class="hc">
+        <h4>Render</h4>
+        <div class="hc-tags"><span class="hc-tag">FREE TIER</span><span class="hc-tag">GITHUB INTEGRATION</span></div>
+        <p>Similar to Railway. Connect GitHub, auto-deploy, get a public URL. Good documentation.</p>
+        <p><strong>SQLite:</strong> Same ephemeral issue. Render's free tier also spins down your app after inactivity, causing slow cold starts.</p>
+      </div>
+
+      <h3>The Next Level</h3>
+      <p>If you eventually rebuild with a JS framework (React, Next.js), platforms like <strong>Vercel</strong> and <strong>Netlify</strong> become great options. At that point, you'd swap SQLite for a hosted database:</p>
+      <ul>
+        <li><strong>Supabase</strong> &mdash; Postgres database, generous free tier, great docs</li>
+        <li><strong>Turso</strong> &mdash; SQLite-compatible but runs in the cloud (easiest migration from your current setup)</li>
+      </ul>
+
+      <h3>Domain Names</h3>
+      <p>Every hosting platform gives you a free URL. You can optionally buy a custom domain (~$10-15/year) from <strong>Namecheap</strong> or <strong>Cloudflare</strong>. No rush &mdash; the free URL works fine to start.</p>
+    </section>
+
+    <!-- 07 WORKING WITH CODEX -->
+    <section id="codex">
+      <h2><span class="sn">07</span> Working with Codex</h2>
+
+      <h3>Project Rules (AGENTS.md)</h3>
+      <p>We created an <code>AGENTS.md</code> file in your project root. Codex reads this file to understand your project &mdash; the tech stack, file structure, and rules to follow. Think of it as a cheat sheet you hand Codex before it starts working.</p>
+      <p>The file tells Codex things like "don't add external Python packages," "use parameterized SQL queries," and "don't hardcode file paths." This prevents a lot of common mistakes.</p>
+
+      <h3>Prompt Best Practices</h3>
+
+      <p><strong>1. Set the scene.</strong> Tell Codex which file and what part of the codebase you're working with.</p>
+      <div class="pe pe-bad"><div class="pe-label">VAGUE</div>"Add delete functionality"</div>
+      <div class="pe pe-good"><div class="pe-label">SPECIFIC</div>"In app/static/index.html, add a delete button to each strategy card. When clicked, it should call DELETE /api/strategies/{id} on the server. Add the handler in app/server.py following the pattern of post_strategy. Then refresh the strategy list."</div>
+
+      <p><strong>2. One thing at a time.</strong> Don't ask for 5 features in one prompt. Each prompt should be one feature or one fix.</p>
+
+      <p><strong>3. Reference existing patterns.</strong> Your codebase already has patterns Codex should follow.</p>
+      <div class="pe pe-good"><div class="pe-label">GOOD</div>"Add a GET /api/operators endpoint in server.py. Follow the same pattern as the existing get_maps method &mdash; query the operators table, return JSON."</div>
+
+      <p><strong>4. Always include the full error.</strong> When something breaks, don't say "it's broken." Paste the exact error.</p>
+      <div class="pe pe-bad"><div class="pe-label">UNHELPFUL</div>"The search is broken"</div>
+      <div class="pe pe-good"><div class="pe-label">HELPFUL</div>"When I click Search with the Bank filter, the browser console shows: TypeError: Cannot read property 'map' of undefined at app.js line 58. The /api/strategies?map=Bank response returns an empty array."</div>
+
+      <p><strong>5. Ask for explanations.</strong> This is how you learn. You can always say "and add comments explaining what each part does."</p>
+
+      <p><strong>6. Review the output.</strong> Don't blindly accept everything Codex generates. Read the diff. Does it make sense? Did it change files you didn't expect?</p>
+
+      <p><strong>7. Break big features into steps.</strong> Want to add user authentication? Don't ask for it all at once. Start with "add a users table to the schema," then "add a registration endpoint," then "add login," etc.</p>
+
+      <p><strong>8. Tell it what NOT to do.</strong> Codex sometimes adds things you didn't ask for. Be explicit: "Do not add any npm packages. Do not modify the database schema. Only change app.js."</p>
+
+      <h3>Prompts to Try Next</h3>
+      <div class="co co-accent">
+        <div class="co-t">PROMPT 1 &mdash; FIX HARDCODED PATHS</div>
+        <p>"The README.md file has hardcoded absolute paths like /Users/nickkruszka/Documents/New project/. Replace all of these with relative paths from the project root. For example, db/schema.sql instead of the full path."</p>
+      </div>
+      <div class="co co-accent">
+        <div class="co-t">PROMPT 2 &mdash; ADD .GITIGNORE</div>
+        <p>"Create a .gitignore file that ignores: .DS_Store, __pycache__/, *.pyc, db/r6_strats.sqlite3 (it's generated by the init script), and any .env files."</p>
+      </div>
+      <div class="co co-accent">
+        <div class="co-t">PROMPT 3 &mdash; ADD DELETE</div>
+        <p>"Add a delete button to each strategy card in app/static/index.html. When clicked, show a confirmation dialog. If confirmed, send a DELETE request to /api/strategies/{id}. Add a do_DELETE handler in server.py that deletes the strategy and its related rows (operators, tags, sources, notes). Then refresh the list. Follow the existing code patterns."</p>
+      </div>
+      <div class="co co-accent">
+        <div class="co-t">PROMPT 4 &mdash; ADD OPERATOR SEARCH</div>
+        <p>"Add an operator name text input to the filter section in index.html, next to the Tag input. In app.js, pass it as an 'operator' query param. In server.py, handle the 'operator' param by filtering strategies that have a matching operator in the strategy_operators join."</p>
+      </div>
+      <div class="co co-accent">
+        <div class="co-t">PROMPT 5 &mdash; UNDERSTAND YOUR CODE</div>
+        <p>"Explain what the get_strategies method in app/server.py does. Walk through it step by step in plain English. Explain how the SQL query gets built dynamically from the filter parameters."</p>
+      </div>
+
+      <h3>Common Pitfalls</h3>
+      <ul>
+        <li><strong>Codex doesn't remember previous sessions well.</strong> Each conversation starts mostly fresh. Keep your AGENTS.md up to date so it always has context.</li>
+        <li><strong>It might add dependencies you don't need.</strong> Your backend uses zero external packages &mdash; keep it that way unless there's a real reason to add one.</li>
+        <li><strong>It might hardcode paths.</strong> It already did this in your README. Always check for absolute paths like <code>/Users/...</code>.</li>
+        <li><strong>It can't run your code.</strong> Codex generates code but doesn't test it. You have to run <code>python3 app/server.py</code> and check the browser yourself.</li>
+        <li><strong>It might change files you didn't ask about.</strong> Always review exactly which files were modified.</li>
+      </ul>
+    </section>
+
+    <!-- 08 NEXT STEPS -->
+    <section id="next-steps">
+      <h2><span class="sn">08</span> Next Steps</h2>
+
+      <h3>Fix First (Codex Got These Wrong)</h3>
+      <ul>
+        <li><strong>Hardcoded paths in README.md</strong> &mdash; References <code>/Users/nickkruszka/Documents/New project/</code> everywhere. These need to be relative paths so the project works on any machine.</li>
+        <li><strong>No .gitignore file</strong> &mdash; Without this, files like <code>.DS_Store</code>, Python cache files, and potentially your database get committed to version control.</li>
+        <li><strong>No error handling for missing database</strong> &mdash; If you delete <code>r6_strats.sqlite3</code> and start the server, it crashes. It should show a helpful message like "Run python3 scripts/init_db.py first."</li>
+      </ul>
+
+      <h3>Your Roadmap</h3>
+      <ol class="steps">
+        <li><strong>Learn Git basics</strong> &mdash; Git tracks every change you make so you can undo mistakes. Learn <code>git add</code>, <code>git commit</code>, and <code>git push</code>. Push your code to GitHub so you have a backup and can deploy from there.</li>
+        <li><strong>Deploy to PythonAnywhere</strong> &mdash; Get your app live on the internet. Follow the PythonAnywhere "getting started" tutorial. This is the fastest path from "only I can see it" to "anyone can see it."</li>
+        <li><strong>Add delete functionality</strong> &mdash; Your app can create strategies but can't delete them. Add a delete button to each card. This teaches you how to add a full feature: frontend button, API endpoint, database operation.</li>
+        <li><strong>Add operator search</strong> &mdash; Let users filter strategies by operator name. This builds on the existing filter pattern and teaches you about join queries.</li>
+        <li><strong>Add user authentication</strong> &mdash; Right now anyone with the URL can view and edit everything. Add login/signup so each user has their own strategies. This is a bigger project &mdash; break it into steps.</li>
+        <li><strong>Improve the UI</strong> &mdash; The current design is functional but basic. Try improving the layout of strategy cards, adding better mobile support, or adding dark/light mode toggle.</li>
+        <li><strong>Build the interactive strategy board</strong> &mdash; This is the big one from your <code>initial_ideas.md</code>. A canvas where you can place operator icons on map floor plans and draw annotations. This would likely mean adding React to your project. Take this in small steps.</li>
+        <li><strong>Add image upload</strong> &mdash; Right now images are referenced by URL or local path. Eventually you'll want actual file upload, which means learning about file storage (local or cloud services like AWS S3 or Cloudflare R2).</li>
+      </ol>
+    </section>
+
+    <!-- 09 GLOSSARY -->
+    <section id="glossary">
+      <h2><span class="sn">09</span> Glossary</h2>
+      <p>Terms you'll run into as you keep building. Reference this whenever you hit a word you don't know.</p>
+      <dl class="gl">
+        <div class="gl-item"><dt>API</dt><dd>Application Programming Interface. The set of URLs (endpoints) your frontend uses to get data from your server. Like a menu the frontend orders from.</dd></div>
+        <div class="gl-item"><dt>Backend</dt><dd>The part of your app that runs on the server, not in the browser. Handles logic, talks to the database, sends data. Your <code>server.py</code>.</dd></div>
+        <div class="gl-item"><dt>Client</dt><dd>Any program that requests data from a server. Your web browser is a client.</dd></div>
+        <div class="gl-item"><dt>CSS</dt><dd>Cascading Style Sheets. The language that controls how HTML elements look &mdash; colors, spacing, fonts, layout.</dd></div>
+        <div class="gl-item"><dt>Database</dt><dd>Organized storage for your app's data with rules that prevent invalid entries. Your project uses SQLite.</dd></div>
+        <div class="gl-item"><dt>Deploy</dt><dd>The process of putting your app on a server so anyone on the internet can access it.</dd></div>
+        <div class="gl-item"><dt>Endpoint</dt><dd>A specific URL your API responds to. Example: <code>/api/strategies</code> is an endpoint.</dd></div>
+        <div class="gl-item"><dt>Frontend</dt><dd>The part of your app that runs in the browser. What you see and interact with. Your HTML, CSS, and JavaScript files.</dd></div>
+        <div class="gl-item"><dt>Framework</dt><dd>Pre-built code that gives you structure and tools. React, Vue, and Django are frameworks. You're not using one yet (that's fine).</dd></div>
+        <div class="gl-item"><dt>Git</dt><dd>A tool that tracks changes to your code over time. Like "save states" for your entire project. Lets you undo mistakes.</dd></div>
+        <div class="gl-item"><dt>GitHub</dt><dd>A website that hosts Git projects online. Lets you store code, share it, and deploy from it.</dd></div>
+        <div class="gl-item"><dt>HTML</dt><dd>HyperText Markup Language. Defines the structure of a web page &mdash; what elements exist (headings, buttons, forms).</dd></div>
+        <div class="gl-item"><dt>HTTP</dt><dd>HyperText Transfer Protocol. The rules browsers and servers use to communicate. GET = "give me data," POST = "save this data."</dd></div>
+        <div class="gl-item"><dt>JavaScript</dt><dd>The programming language that makes web pages interactive. Runs in the browser. Your <code>app.js</code>.</dd></div>
+        <div class="gl-item"><dt>JSON</dt><dd>JavaScript Object Notation. A text format for structured data: <code>{"name": "Bank"}</code>. How your API sends and receives data.</dd></div>
+        <div class="gl-item"><dt>Localhost</dt><dd>The address <code>127.0.0.1</code>, meaning "this computer." When you visit <code>localhost:8080</code>, you're connecting to a server on your own machine.</dd></div>
+        <div class="gl-item"><dt>Migration</dt><dd>A script that updates your database structure (adds tables, adds columns) without losing existing data. Your <code>migrate_*.py</code> files.</dd></div>
+        <div class="gl-item"><dt>Python</dt><dd>A programming language known for readability. Your backend is written in Python.</dd></div>
+        <div class="gl-item"><dt>Query</dt><dd>A request for data from a database, written in SQL. "Give me all strategies where the map is Bank" is a query.</dd></div>
+        <div class="gl-item"><dt>REST</dt><dd>A pattern for organizing API endpoints using HTTP methods. GET for reading, POST for creating, DELETE for removing.</dd></div>
+        <div class="gl-item"><dt>Schema</dt><dd>The blueprint for your database &mdash; what tables exist, what columns they have, what rules they follow. Defined in <code>schema.sql</code>.</dd></div>
+        <div class="gl-item"><dt>Server</dt><dd>A program that receives requests and sends responses. Your <code>server.py</code> is a server.</dd></div>
+        <div class="gl-item"><dt>SQL</dt><dd>Structured Query Language. The language for talking to databases. SELECT, INSERT, UPDATE, DELETE are SQL commands.</dd></div>
+        <div class="gl-item"><dt>SQLite</dt><dd>A lightweight database that stores everything in a single file. No installation required. That's what your project uses.</dd></div>
+      </dl>
+    </section>
+
+  </main>
+
+  <script>
+    // Scroll progress bar
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('progress').style.width = pct + '%';
+    });
+
+    // Active nav link
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove('active'));
+          const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -75% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    // Mobile nav toggle
+    const nav = document.getElementById('nav');
+    const toggle = document.getElementById('mob-toggle');
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+    navLinks.forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  </script>
+</body>
+</html>
